@@ -10,6 +10,7 @@ import { HeaderComponent } from './view/header/header.component';
 import {MaterialModule} from './shared/material.module'; 
 import { FooterComponent } from './view/footer/footer.component';
 import { CardComponent } from './view/card/card.component';
+import { CardMaagerComponent } from './view/card-manager/card-manager.component';
 
 
 
@@ -19,7 +20,8 @@ import { CardComponent } from './view/card/card.component';
     AppComponent,
     HeaderComponent,
     FooterComponent,
-    CardComponent
+    CardComponent,
+    CardMaagerComponent
   ],
   imports: [
     BrowserModule,

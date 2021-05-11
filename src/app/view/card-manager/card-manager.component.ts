@@ -8,9 +8,130 @@ import { inherits } from 'util';
 })
 export class CardMaagerComponent implements OnInit{
 
+cards:any;
+
 constructor() {
         // console.log(translate.data);
       }
-ngOnInit() {}
+ngOnInit() {
+  this.cards=[{
+    storeName:"Van H",
+    storeDesription:"this store contain lot of good cloths",
+    openAt:"11:00 AM",
+    closeAt:"11:00 PM",
+    isChatEnabled:true,
+    isVideoEnabled:true,
+    isMeetingEnabled:true,
+  },
+  {
+    storeName:"Van H",
+    storeDesription:"this store contain lot of good cloths",
+    openAt:"11:00 AM",
+    closeAt:"11:00 PM",
+    isChatEnabled:true,
+    isVideoEnabled:true,
+    isMeetingEnabled:true,
+  },
+  {
+    storeName:"Van H",
+    storeDesription:"this store contain lot of good cloths",
+    openAt:"11:00 AM",
+    closeAt:"11:00 PM",
+    isChatEnabled:true,
+    isVideoEnabled:true,
+    isMeetingEnabled:true,
+  },
+  {
+    storeName:"Van H",
+    storeDesription:"this store contain lot of good cloths",
+    openAt:"11:00 AM",
+    closeAt:"11:00 PM",
+    isChatEnabled:true,
+    isVideoEnabled:true,
+    isMeetingEnabled:true,
+  },
+  {
+    storeName:"Van H",
+    storeDesription:"this store contain lot of good cloths",
+    openAt:"11:00 AM",
+    closeAt:"11:00 PM",
+    isChatEnabled:true,
+    isVideoEnabled:true,
+    isMeetingEnabled:true,
+  },
+  {
+    storeName:"Van H",
+    storeDesription:"this store contain lot of good cloths",
+    openAt:"11:00 AM",
+    closeAt:"11:00 PM",
+    isChatEnabled:true,
+    isVideoEnabled:true,
+    isMeetingEnabled:true,
+  },
+  {
+    storeName:"Van H",
+    storeDesription:"this store contain lot of good cloths",
+    openAt:"11:00 AM",
+    closeAt:"11:00 PM",
+    isChatEnabled:true,
+    isVideoEnabled:true,
+    isMeetingEnabled:true,
+  },
+  {
+    storeName:"Van H",
+    storeDesription:"this store contain lot of good cloths",
+    openAt:"11:00 AM",
+    closeAt:"11:00 PM",
+    isChatEnabled:true,
+    isVideoEnabled:true,
+    isMeetingEnabled:true,
+  },
+  {
+    storeName:"Van H",
+    storeDesription:"this store contain lot of good cloths",
+    openAt:"11:00 AM",
+    closeAt:"11:00 PM",
+    isChatEnabled:true,
+    isVideoEnabled:true,
+    isMeetingEnabled:true,
+  },
+  {
+    storeName:"Van H",
+    storeDesription:"this store contain lot of good cloths",
+    openAt:"11:00 AM",
+    closeAt:"11:00 PM",
+    isChatEnabled:true,
+    isVideoEnabled:true,
+    isMeetingEnabled:true,
+  }
+  ,
+  {
+    storeName:"Van H",
+    storeDesription:"this store contain lot of good cloths",
+    openAt:"11:00 AM",
+    closeAt:"11:00 PM",
+    isChatEnabled:true,
+    isVideoEnabled:true,
+    isMeetingEnabled:true,
+  },
+  {
+    storeName:"Van H",
+    storeDesription:"this store contain lot of good cloths",
+    openAt:"11:00 AM",
+    closeAt:"11:00 PM",
+    isChatEnabled:true,
+    isVideoEnabled:true,
+    isMeetingEnabled:true,
+  },
+  {
+    storeName:"Van H",
+    storeDesription:"this store contain lot of good cloths",
+    openAt:"11:00 AM",
+    closeAt:"11:00 PM",
+    isChatEnabled:true,
+    isVideoEnabled:true,
+    isMeetingEnabled:true,
+  }];
+}
 
 }
