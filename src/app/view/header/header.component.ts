@@ -1,8 +1,12 @@
 
 import { Component, OnInit, VERSION } from "@angular/core";
 import { Router } from "@angular/router";
+import {MatDialog} from '@angular/material/dialog';
+import {NgbModal} from '@ng-bootstrap/ng-bootstrap'
 import { ThemeService } from "src/app/shared/services/theme.service";
 import { TranslateService } from "src/app/shared/services/translate.service";
+import { ChatComponent } from "../chat/chat.component";
+import { ProfileComponent } from "../Authentication/Profile/profile.component";
 declare var $: any;
 
 @Component({
@@ -13,44 +17,14 @@ declare var $: any;
 export class HeaderComponent implements OnInit {
   angularVersion = VERSION;
 
-  colorPallet1 = [
-    {
-      title: "Purple Theme",
-      color: "color-purple",
-      id: "purple-theme",
-    },
-    {
-      title: "Blue Theme",
-      color: "color-blue",
-      id: "blue-theme",
-    },
-  ];
 
-  colorPallet2 = [
-    {
-      title: "Red Theme",
-      color: "color-red",
-      id: "red-theme",
-    },
-    {
-      title: "Violet Theme",
-      color: "color-violet",
-      id: "violet-theme",
-    },
-  ];
-  languageList = [
-    { language: "English", langCode: "en" },
-    { language: "French", langCode: "fr" },
-    { language: "Persian", langCode: "fa" },
-    { language: "Japanese", langCode: "ja" },
-    { language: "Hindi", langCode: "hin" },
-  ];
 
   constructor(
     // public authService: AuthService,
     private router: Router,
     public translate: TranslateService,
-    private themeService: ThemeService
+    private themeService: ThemeService,
+    private dialog: NgbModal
   ) {
     // console.log(translate.data);
   }
@@ -68,5 +42,10 @@ export class HeaderComponent implements OnInit {
 
   updateTheme(theme: string) {
     this.themeService.updateThemeUrl(theme);
+  }
+
+  OpenProfile(){
+   this.dialog.open(ProfileComponent,{size:'lg',windowClass: 'modal-xl'});
+
   }
 }

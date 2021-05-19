@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FlexLayoutModule } from '@angular/flex-layout';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -11,6 +12,13 @@ import {MaterialModule} from './shared/material.module';
 import { FooterComponent } from './view/footer/footer.component';
 import { CardComponent } from './view/card/card.component';
 import { CardMaagerComponent } from './view/card-manager/card-manager.component';
+import { FilterComponent } from './view/filter/filter.component';
+import { LoginComponent } from './view/Authentication/Login/login.component';
+import { HomeComponent } from './view/home/home.component';
+import { ChatComponent } from './view/chat/chat.component';
+import {MatDialog, MatDialogModule, MAT_DIALOG_DEFAULT_OPTIONS} from '@angular/material/dialog';
+import { VideoComponent } from './view/video/video.component';
+import { ProfileComponent } from './view/Authentication/Profile/profile.component';
 
 
 
@@ -21,7 +29,13 @@ import { CardMaagerComponent } from './view/card-manager/card-manager.component'
     HeaderComponent,
     FooterComponent,
     CardComponent,
-    CardMaagerComponent
+    CardMaagerComponent,
+    FilterComponent,
+    LoginComponent,
+    HomeComponent,
+    ChatComponent,
+    VideoComponent,
+    ProfileComponent
   ],
   imports: [
     BrowserModule,
@@ -29,9 +43,13 @@ import { CardMaagerComponent } from './view/card-manager/card-manager.component'
     AppRoutingModule,
     SharedModule,
     MaterialModule,
-    FlexLayoutModule
+    FlexLayoutModule,
+    FormsModule,
+    ReactiveFormsModule,
+    MatDialogModule
   ],
-  providers: [],
+  providers: [MatDialog,{provide: MAT_DIALOG_DEFAULT_OPTIONS, useValue: {hasBackdrop: false}}],
+  entryComponents:[ChatComponent],
   bootstrap: [AppComponent],
   exports: [],
 })

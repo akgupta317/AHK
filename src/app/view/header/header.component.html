@@ -1,28 +1,37 @@
-<mat-toolbar>
- 
-    <button mat-icon-button class="example-icon" aria-label="Example icon-button with menu icon">
-      <mat-icon>menu</mat-icon>
-    </button>
-    <span> Avilible Hai Kya</span>
-    <span class="example-spacer"></span>
-    
-    <div fxLayout="row" fxLayoutAlign="space-between center">
-      <form class="example-form">
-       <mat-form-field class="example-full-width">
-       <mat-placeholder>
-        <mat-icon>search</mat-icon>
-      <span>Search for brands,products near you</span>
-      </mat-placeholder>
-      <input matInput />
-    </mat-form-field>
-    
-  <button mat-icon-button class="example-icon favorite-icon" aria-label="Example icon-button with heart icon">
-    <mat-icon>favorite</mat-icon>
-  </button>
-  <button mat-icon-button class="example-icon" aria-label="Example icon-button with share icon">
-    <mat-icon>share</mat-icon>
-  </button>
-  </form>
+<mat-toolbar style="max-width: 100%;">
 
-</div>
-  </mat-toolbar>
+  <div class="row">
+    <div>
+      <button mat-icon-button class="example-icon" aria-label="Example icon-button with menu icon">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <span> Avilible Hai Kya</span>
+    </div>
+    <div>
+      <button mat-button style="background-color: transparent;outline: none;" [routerLink]="'/home'">Home</button>
+    </div>
+  </div>
+
+  <span class="example-spacer"></span>
+
+  <div fxLayout="row" fxLayoutAlign="space-between center">
+    <form class="example-form">
+      <mat-form-field class="example-full-width">
+        <mat-placeholder>
+          <mat-icon>search</mat-icon>
+          <span>Search for brands,products near you</span>
+        </mat-placeholder>
+        <input matInput />
+      </mat-form-field>
+
+      <button mat-icon-button class="example-icon favorite-icon" aria-label="Example icon-button with heart icon">
+        <mat-icon>favorite</mat-icon>
+      </button>
+      <button mat-icon-button class="example-icon" aria-label="Example icon-button with share icon">
+        <mat-icon>share</mat-icon>
+      </button>
+      <button mat-button style="background-color: transparent;outline: none;" [routerLink]="'/login'">Login</button>
+      <button mat-button style="background-color: transparent;outline: none;" (click)="OpenProfile()">Profile</button>
+    </form>
+  </div>
+</mat-toolbar>
