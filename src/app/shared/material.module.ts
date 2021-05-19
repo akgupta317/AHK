@@ -8,6 +8,7 @@ import {MatFormFieldModule } from '@angular/material/form-field';
 import {MatInputModule } from '@angular/material/input';
 import {MatTooltipModule } from '@angular/material/tooltip';
 import {MatToolbarModule } from '@angular/material/toolbar';
+import {MatGridListModule} from '@angular/material/grid-list';
 
 @NgModule({
     imports: [
@@ -20,6 +21,7 @@ import {MatToolbarModule } from '@angular/material/toolbar';
         MatInputModule,
         MatTooltipModule,
         MatToolbarModule,
+        MatGridListModule,
     ],
     exports: [
         MatButtonModule,
@@ -30,7 +32,8 @@ import {MatToolbarModule } from '@angular/material/toolbar';
         MatFormFieldModule,
         MatInputModule,
         MatTooltipModule,
-        MatToolbarModule
+        MatToolbarModule,
+        MatGridListModule
     ]
 })
 export class MaterialModule { }

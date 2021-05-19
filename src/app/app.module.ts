@@ -19,6 +19,8 @@ import { ChatComponent } from './view/chat/chat.component';
 import {MatDialog, MatDialogModule, MAT_DIALOG_DEFAULT_OPTIONS} from '@angular/material/dialog';
 import { VideoComponent } from './view/video/video.component';
 import { ProfileComponent } from './view/Authentication/Profile/profile.component';
+import { MerchantComponent } from './store-view/home/merchant.component';
+import { MerchantSubHeaderComponent } from './store-view/store-view-sub-header/store-sub-header.component';
 
 
 
@@ -35,7 +37,9 @@ import { ProfileComponent } from './view/Authentication/Profile/profile.componen
     HomeComponent,
     ChatComponent,
     VideoComponent,
-    ProfileComponent
+    ProfileComponent,
+    MerchantComponent,
+    MerchantSubHeaderComponent
   ],
   imports: [
     BrowserModule,
