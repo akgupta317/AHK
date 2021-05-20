@@ -1,8 +1,11 @@
-import { NgModule } from '@angular/core';
+import { NgModule  } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FlexLayoutModule } from '@angular/flex-layout';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FullCalendarModule } from '@fullcalendar/angular'; 
+import dayGridPlugin from '@fullcalendar/daygrid'; 
+import interactionPlugin from '@fullcalendar/interaction'; 
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -21,9 +24,17 @@ import { VideoComponent } from './view/video/video.component';
 import { ProfileComponent } from './view/Authentication/Profile/profile.component';
 import { MerchantComponent } from './store-view/home/merchant.component';
 import { MerchantSubHeaderComponent } from './store-view/store-view-sub-header/store-sub-header.component';
+import { QueriesComponent } from './store-view/query-panal/queries.component';
+import { MeetingSchedulerService } from './store-view/meeting-scheduler/meeting-scheduler.service';
+import { MeetingSchedulerComponent } from './store-view/meeting-scheduler/meeting-scheduler';
 
 
 
+
+FullCalendarModule.registerPlugins([ 
+  dayGridPlugin,
+  interactionPlugin
+]);
 
 @NgModule({
   declarations: [
@@ -39,7 +50,9 @@ import { MerchantSubHeaderComponent } from './store-view/store-view-sub-header/s
     VideoComponent,
     ProfileComponent,
     MerchantComponent,
-    MerchantSubHeaderComponent
+    MerchantSubHeaderComponent,
+    QueriesComponent,
+    MeetingSchedulerComponent
   ],
   imports: [
     BrowserModule,
@@ -50,9 +63,10 @@ import { MerchantSubHeaderComponent } from './store-view/store-view-sub-header/s
     FlexLayoutModule,
     FormsModule,
     ReactiveFormsModule,
-    MatDialogModule
+    MatDialogModule,  
+    FullCalendarModule 
   ],
-  providers: [MatDialog,{provide: MAT_DIALOG_DEFAULT_OPTIONS, useValue: {hasBackdrop: false}}],
+  providers: [MatDialog,{provide: MAT_DIALOG_DEFAULT_OPTIONS, useValue: {hasBackdrop: false}},MeetingSchedulerService],
   entryComponents:[ChatComponent],
   bootstrap: [AppComponent],
   exports: [],
