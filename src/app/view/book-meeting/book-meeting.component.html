@@ -1,0 +1,17 @@
+<div class="card filters">
+    <div class="card-header">
+        <strong>Schedule your Meeeting:</strong>
+    </div>
+    <div class="card-body">
+        <form>
+            <hr>
+            <input class="form-control" placeholder="yyyy-mm-dd" ngbDatepicker #d="ngbDatepicker"
+                (click)="d.toggle()">
+
+            <hr>
+            <input class="form-control" [ngxTimepicker]="Timepicker" placeholder="Pick time">
+            <ngx-material-timepicker #Timepicker></ngx-material-timepicker>
+        </form>
+    </div>
+    <button class="btn btn-primary btn-block btn-sm">Save</button>
+</div>

@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { CookieService } from 'ngx-cookie-service';
+import { StoreService } from './home.service';
 
 @Component({
   selector: 'app-home',
@@ -6,12 +8,17 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./home.component.scss']
 })
 export class HomeComponent implements OnInit {
+  cards: any[];
 
-  constructor() { }
+  constructor(private _StoreService:StoreService) { 
 
-  ngOnInit() {
-    
   }
 
+  ngOnInit() {
+    this._StoreService.GetStoreData().subscribe(res=>{
+      this.cards=res;
+    }) 
+  }
 
+  
 }

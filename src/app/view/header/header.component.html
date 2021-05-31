@@ -30,7 +30,7 @@
       <button mat-icon-button class="example-icon" aria-label="Example icon-button with share icon">
         <mat-icon>share</mat-icon>
       </button>
-      <button mat-button style="background-color: transparent;outline: none;" [routerLink]="'/login'">Login</button>
+      <button mat-button style="background-color: transparent;outline: none;" [routerLink]="'/login'" *ngIf="!this.isLoginButtonVisible" >Login</button>
       <button mat-button style="background-color: transparent;outline: none;" (click)="OpenProfile()">Profile</button>
     </form>
   </div>

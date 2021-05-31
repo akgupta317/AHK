@@ -27,6 +27,18 @@ import { MerchantSubHeaderComponent } from './store-view/store-view-sub-header/s
 import { QueriesComponent } from './store-view/query-panal/queries.component';
 import { MeetingSchedulerService } from './store-view/meeting-scheduler/meeting-scheduler.service';
 import { MeetingSchedulerComponent } from './store-view/meeting-scheduler/meeting-scheduler';
+import { ItemHomeComponent } from './view/item-home/home-item.component';
+import { TooltipModule } from 'ng2-tooltip-directive';
+import { LoginService } from './view/Authentication/Login/login.service';
+import { CookieService } from 'ngx-cookie-service';
+import { StoreService } from './view/home/home.service';
+import { BookMeetingComponent } from './view/book-meeting/book-meeting.component';
+import { NgxMaterialTimepickerModule } from 'ngx-material-timepicker';
+import {MatDatepickerModule} from '@angular/material/datepicker';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+
+
+
 
 
 
@@ -52,10 +64,12 @@ FullCalendarModule.registerPlugins([
     MerchantComponent,
     MerchantSubHeaderComponent,
     QueriesComponent,
-    MeetingSchedulerComponent
+    MeetingSchedulerComponent,
+    ItemHomeComponent,
+    BookMeetingComponent
   ],
   imports: [
-    BrowserModule,
+    BrowserModule,  
     BrowserAnimationsModule,
     AppRoutingModule,
     SharedModule,
@@ -64,9 +78,14 @@ FullCalendarModule.registerPlugins([
     FormsModule,
     ReactiveFormsModule,
     MatDialogModule,  
-    FullCalendarModule 
+    FullCalendarModule,
+    TooltipModule,
+    NgxMaterialTimepickerModule,
+    MatDatepickerModule,
+    NgbModule
+    
   ],
-  providers: [MatDialog,{provide: MAT_DIALOG_DEFAULT_OPTIONS, useValue: {hasBackdrop: false}},MeetingSchedulerService],
+  providers: [MatDialog,{provide: MAT_DIALOG_DEFAULT_OPTIONS, useValue: {hasBackdrop: false}},MeetingSchedulerService,LoginService,CookieService,StoreService ],
   entryComponents:[ChatComponent],
   bootstrap: [AppComponent],
   exports: [],

@@ -7,6 +7,7 @@ import { ThemeService } from "src/app/shared/services/theme.service";
 import { TranslateService } from "src/app/shared/services/translate.service";
 import { ChatComponent } from "../chat/chat.component";
 import { ProfileComponent } from "../Authentication/Profile/profile.component";
+import { CookieService } from "ngx-cookie-service";
 declare var $: any;
 
 @Component({
@@ -16,6 +17,7 @@ declare var $: any;
 })
 export class HeaderComponent implements OnInit {
   angularVersion = VERSION;
+  isLoginButtonVisible:boolean;
 
 
 
@@ -24,12 +26,15 @@ export class HeaderComponent implements OnInit {
     private router: Router,
     public translate: TranslateService,
     private themeService: ThemeService,
-    private dialog: NgbModal
+    private dialog: NgbModal,
+    private _cookieService:CookieService
   ) {
     // console.log(translate.data);
   }
 
-  ngOnInit() {}
+  ngOnInit() {
+    this.isLoginButtonVisible=this._cookieService.check("Token");
+  }
   logout() {
     // this.authService.logout();
     this.router.navigate(["/"]);

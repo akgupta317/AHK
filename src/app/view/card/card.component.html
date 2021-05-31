@@ -2,13 +2,14 @@
   <img class="bd-placeholder-img card-img-top p-2" width="100%" />
 
   <div class="card-body">
-    <p class="card-text">
-      <strong>StoreName - Location</strong>
-      <i  class="fas fa-heart float-right"></i>
-      <i class="far fa-heart float-right"></i>
+    <p class="card-text" >
+      <a (click)="ItemView()"><strong>{{this.card.storename + " - " + this.card.location}}</strong></a>
     </p>
-    <p class="card-text">Open At : date time</p>
-    <p class="card-text">Close At : date time</p>
+    <p class="card-text">
+      <a><strong>Items Description</strong></a>
+    </p>
+    <p class="card-text">Open At : {{this.card.opens}}</p>
+    <p class="card-text">Close At :{{this.card.closes}}</p>
     <div class="d-flex justify-content-between align-items-center">
       <mat-card-actions fxLayoutAlign="space-around center">
         <button mat-icon-button class="example-icon favorite-icon" aria-label="Example icon-button with heart icon">
@@ -19,7 +20,7 @@
         </button>
         <button mat-icon-button class="example-icon favorite-icon" aria-label="Example icon-button with heart icon" (click)="OpenchatPopup()">
           <mat-icon>chat</mat-icon>  
-        </button><button mat-icon-button class="example-icon favorite-icon" aria-label="Example icon-button with heart icon">
+        </button><button mat-icon-button class="example-icon favorite-icon" aria-label="Example icon-button with heart icon" (click)="BookMeetingWithStore()">
           <mat-icon>calendar_today</mat-icon>  
         </button>
       </mat-card-actions>

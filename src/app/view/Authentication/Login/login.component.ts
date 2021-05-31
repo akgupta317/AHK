@@ -1,6 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { ViewChild,ElementRef } from '@angular/core'
 import {Router} from "@angular/router"
+import { CookieService } from 'ngx-cookie-service';
+import { LoginService } from './login.service';
+
 
 @Component({
   selector: 'app-login',
@@ -13,15 +16,25 @@ export class LoginComponent implements OnInit {
   model: any = {}
   auth2: any;
 
-  constructor(private router: Router) { }
+  constructor(private router: Router,private _loginService:LoginService, private _cookieService:CookieService) { }
 
   ngOnInit() {
+    if(this._cookieService.check("Token")){
+      this.router.navigate(['/home']);
+    };
     this.googleInitialize();
   }
 
 
   login() {
-    console.log(this.model)
+    
+    this._loginService.LoginUser(this.model["usernumber"],this.model["password"]).subscribe(res=>{
+      if(res){
+        this.router.navigate(['/home']);
+      }else{
+       window.alert("Incorrect Password!!");
+      }
+    });
   }
 
   googleInitialize() {
@@ -51,9 +64,10 @@ export class LoginComponent implements OnInit {
             console.log('Token || ' + googleUser.getAuthResponse().id_token);
             console.log('Image URL: ' + profile.getImageUrl());
             console.log('Email: ' + profile.getEmail());
-            this.router.navigate(['/home'])
+            
           }, (error) => {
             alert(JSON.stringify(error, undefined, 2));
           });
+          this.router.navigate(['/home'])
       }
 }
