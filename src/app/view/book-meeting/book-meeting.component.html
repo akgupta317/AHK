@@ -5,7 +5,7 @@
     <div class="card-body">
         <form>
             <hr>
-            <input class="form-control" placeholder="yyyy-mm-dd" ngbDatepicker #d="ngbDatepicker"
+            <input class="form-control" placeholder="yyyy-mm-dd" [(ngModel)]="model" ngbDatepicker #d="ngbDatepicker"
                 (click)="d.toggle()">
 
             <hr>

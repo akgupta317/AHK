@@ -13,7 +13,7 @@ import { SharedModule } from './shared/shared.module';
 import { HeaderComponent } from './view/header/header.component';
 import {MaterialModule} from './shared/material.module'; 
 import { FooterComponent } from './view/footer/footer.component';
-import { CardComponent } from './view/card/card.component';
+import { CardComponent } from './view/card/store-card.component';
 import { CardMaagerComponent } from './view/card-manager/card-manager.component';
 import { FilterComponent } from './view/filter/filter.component';
 import { LoginComponent } from './view/Authentication/Login/login.component';
@@ -36,6 +36,8 @@ import { BookMeetingComponent } from './view/book-meeting/book-meeting.component
 import { NgxMaterialTimepickerModule } from 'ngx-material-timepicker';
 import {MatDatepickerModule} from '@angular/material/datepicker';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { ItemCardComponent } from './view/card/item-card.component';
+import { ItemService } from './view/item-home/item-home.service';
 
 
 
@@ -66,7 +68,8 @@ FullCalendarModule.registerPlugins([
     QueriesComponent,
     MeetingSchedulerComponent,
     ItemHomeComponent,
-    BookMeetingComponent
+    BookMeetingComponent,
+    ItemCardComponent
   ],
   imports: [
     BrowserModule,  
@@ -85,7 +88,7 @@ FullCalendarModule.registerPlugins([
     NgbModule
     
   ],
-  providers: [MatDialog,{provide: MAT_DIALOG_DEFAULT_OPTIONS, useValue: {hasBackdrop: false}},MeetingSchedulerService,LoginService,CookieService,StoreService ],
+  providers: [MatDialog,{provide: MAT_DIALOG_DEFAULT_OPTIONS, useValue: {hasBackdrop: false}},MeetingSchedulerService,LoginService,CookieService,StoreService,ItemService],
   entryComponents:[ChatComponent],
   bootstrap: [AppComponent],
   exports: [],

@@ -1,0 +1,29 @@
+<div class="card mb-4 shadow-sm">
+    <img class="bd-placeholder-img card-img-top p-2" width="100%" />
+  
+    <div class="card-body">
+      <p class="card-text" >
+        <a>
+            <strong>{{this.card.ItmeName}}</strong></a>
+      </p>
+      <p class="card-text">
+        <a><strong>Items Description</strong></a>
+      </p>
+      <div class="d-flex justify-content-between align-items-center">
+        <mat-card-actions fxLayoutAlign="space-around center">
+          <button mat-icon-button class="example-icon favorite-icon" aria-label="Example icon-button with heart icon">
+            <mat-icon>favorite</mat-icon>
+          </button>
+          <button mat-icon-button class="example-icon favorite-icon" aria-label="Example icon-button with heart icon" (click)="OpenVideoPopup()">
+            <mat-icon>video_call</mat-icon> 
+          </button>
+          <button mat-icon-button class="example-icon favorite-icon" aria-label="Example icon-button with heart icon" (click)="OpenchatPopup()">
+            <mat-icon>chat</mat-icon>  
+          </button><button mat-icon-button class="example-icon favorite-icon" aria-label="Example icon-button with heart icon" (click)="BookMeetingWithStore()">
+            <mat-icon>calendar_today</mat-icon>  
+          </button>
+        </mat-card-actions>
+      </div>
+    </div>
+  </div>
+  

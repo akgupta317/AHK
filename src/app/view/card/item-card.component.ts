@@ -7,11 +7,11 @@ import { BookMeetingComponent } from '../book-meeting/book-meeting.component';
 
 
 @Component({
-  selector: 'app-card',
-  templateUrl: './card.component.html',
+  selector: 'app-item-card',
+  templateUrl: './item-card.component.html',
   styleUrls: ['./card.component.scss'],
 })
-export class CardComponent {
+export class ItemCardComponent {
   @Input() card:any;
   constructor(public dialog: NgbModal,private router: Router){
 
@@ -27,10 +27,6 @@ export class CardComponent {
 
 BookMeetingWithStore(){
   this.dialog.open(BookMeetingComponent,{size:'md',backdrop:'static'});
-}
-
-ItemView(){
-this.router.navigate(['/itemView'])
 }
 
 }
