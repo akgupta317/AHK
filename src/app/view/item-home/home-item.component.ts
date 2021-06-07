@@ -16,63 +16,10 @@ export class ItemHomeComponent implements OnInit {
 
   ngOnInit() {
     this._itemService.GetStoreData(this.CurrentStoreId).subscribe(res=>{
-        console.log(res);
+      this.Itemcards=res;
     });
 
-    this.Itemcards=[{
-      ItmeName:"Van H",
-      ItmeDescription:"this store contain lot of good cloths",
-      
-    },
-    {
-      ItmeName:"Van H",
-      ItmeDescription:"this store contain lot of good cloths",
-    },
-    {
-      ItmeName:"Van H",
-      ItmeDescription:"this store contain lot of good cloths",
-    },
-    {
-      ItmeName:"Van H",
-      ItmeDescription:"this store contain lot of good cloths",
-    },
-    {
-      ItmeName:"Van H",
-      ItmeDescription:"this store contain lot of good cloths",
-    },
-    {
-      ItmeName:"Van H",
-      ItmeDescription:"this store contain lot of good cloths",
-    },
-    {
-      ItmeName:"Van H",
-      ItmeDescription:"this store contain lot of good cloths",
-    },
-    {
-      ItmeName:"Van H",
-      ItmeDescription:"this store contain lot of good cloths",
-    },
-    {
-      ItmeName:"Van H",
-      ItmeDescription:"this store contain lot of good cloths",
-    },
-    {
-      ItmeName:"Van H",
-      ItmeDescription:"this store contain lot of good cloths",
-    }
-    ,
-    {
-      ItmeName:"Van H",
-      ItmeDescription:"this store contain lot of good cloths",
-    },
-    {
-      ItmeName:"Van H",
-      ItmeDescription:"this store contain lot of good cloths",
-    },
-    {
-      ItmeName:"Van H",
-      ItmeDescription:"this store contain lot of good cloths",
-    }];
+    
   }
 
 

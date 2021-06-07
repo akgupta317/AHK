@@ -25,8 +25,9 @@ export class ItemCardComponent {
     this.dialog.open(VideoComponent,{size:'md',backdrop:'static'});
 } 
 
-BookMeetingWithStore(){
-  this.dialog.open(BookMeetingComponent,{size:'md',backdrop:'static'});
+BookMeetingWithStore(storeid){
+  const modalRef= this.dialog.open(BookMeetingComponent,{size:'md',backdrop:'static'});
+  modalRef.componentInstance.model.storeId = storeid;
 }
 
 }

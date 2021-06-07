@@ -28,7 +28,6 @@ import { QueriesComponent } from './store-view/query-panal/queries.component';
 import { MeetingSchedulerService } from './store-view/meeting-scheduler/meeting-scheduler.service';
 import { MeetingSchedulerComponent } from './store-view/meeting-scheduler/meeting-scheduler';
 import { ItemHomeComponent } from './view/item-home/home-item.component';
-import { TooltipModule } from 'ng2-tooltip-directive';
 import { LoginService } from './view/Authentication/Login/login.service';
 import { CookieService } from 'ngx-cookie-service';
 import { StoreService } from './view/home/home.service';
@@ -38,6 +37,8 @@ import {MatDatepickerModule} from '@angular/material/datepicker';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { ItemCardComponent } from './view/card/item-card.component';
 import { ItemService } from './view/item-home/item-home.service';
+import { BookMeetingService } from './view/book-meeting/book-meeting.service';
+import { UserContextService } from './shared/services/user-context.service';
 
 
 
@@ -82,13 +83,13 @@ FullCalendarModule.registerPlugins([
     ReactiveFormsModule,
     MatDialogModule,  
     FullCalendarModule,
-    TooltipModule,
     NgxMaterialTimepickerModule,
     MatDatepickerModule,
     NgbModule
     
   ],
-  providers: [MatDialog,{provide: MAT_DIALOG_DEFAULT_OPTIONS, useValue: {hasBackdrop: false}},MeetingSchedulerService,LoginService,CookieService,StoreService,ItemService],
+  providers: [MatDialog,{provide: MAT_DIALOG_DEFAULT_OPTIONS, useValue: {hasBackdrop: false}},MeetingSchedulerService,LoginService,
+    CookieService,StoreService,ItemService,BookMeetingService,UserContextService],
   entryComponents:[ChatComponent],
   bootstrap: [AppComponent],
   exports: [],

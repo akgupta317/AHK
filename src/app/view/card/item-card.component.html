@@ -1,13 +1,17 @@
 <div class="card mb-4 shadow-sm">
     <img class="bd-placeholder-img card-img-top p-2" width="100%" />
   
-    <div class="card-body">
+    <div class="card-body" style="width: 300px;">
       <p class="card-text" >
         <a>
-            <strong>{{this.card.ItmeName}}</strong></a>
+            <strong>{{this.card.name}}</strong></a>
       </p>
       <p class="card-text">
-        <a><strong>Items Description</strong></a>
+        {{this.card.brand}}
+      </p>
+
+      <p class="card-text">
+       <a><strong>₹ {{  this.card.price}}</strong></a>
       </p>
       <div class="d-flex justify-content-between align-items-center">
         <mat-card-actions fxLayoutAlign="space-around center">
@@ -19,11 +23,18 @@
           </button>
           <button mat-icon-button class="example-icon favorite-icon" aria-label="Example icon-button with heart icon" (click)="OpenchatPopup()">
             <mat-icon>chat</mat-icon>  
-          </button><button mat-icon-button class="example-icon favorite-icon" aria-label="Example icon-button with heart icon" (click)="BookMeetingWithStore()">
+          </button><button mat-icon-button class="example-icon favorite-icon" aria-label="Example icon-button with heart icon" (click)="BookMeetingWithStore(this.card.storeid)">
             <mat-icon>calendar_today</mat-icon>  
           </button>
         </mat-card-actions>
+
       </div>
+      <div >
+        <p class="card-text" style="font-size: 10px;">
+            {{  this.card.location}}
+         </p>
+      </div>
+
     </div>
   </div>
   

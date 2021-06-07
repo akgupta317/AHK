@@ -12,11 +12,16 @@ export class StoreService {
     constructor(private http: HttpClient) {
         
     }
+  
 
     GetStoreData():Observable<any> {
+        let header = new HttpHeaders();
+        header = header.set('Access-Control-Allow-Headers', 'Content-Type').set('Access-Control-Allow-Headers','Content-Type').set("Access-Control-Allow-Origin","*");  
+        //header.set('Access-Control-Allow-Headers','Content-Type');
+        //.set("Access-Control-Allow-Methods","GET, POST, OPTIONS").set("Access-Control-Allow-Origin","*")
         let LoginUser="http://localhost:50001/Stores/GetAllStores";
         
-        return this.http.get(LoginUser);
+        return this.http.get(LoginUser,{headers:header});
     }
 
     

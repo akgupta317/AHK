@@ -3,15 +3,29 @@
         <strong>Schedule your Meeeting:</strong>
     </div>
     <div class="card-body">
-        <form>
+        <form #loginForm="ngForm" (ngSubmit)="SaveUserAppointment()"> 
             <hr>
-            <input class="form-control" placeholder="yyyy-mm-dd" [(ngModel)]="model" ngbDatepicker #d="ngbDatepicker"
-                (click)="d.toggle()">
+            <div class="form-group"> 
+                <input class="form-control" id="meetingDate" placeholder="yyyy-mm-dd" ngbDatepicker #d="ngbDatepicker"
+                (click)="d.toggle()"  name="meetingDate" #usernumber="ngModel" [(ngModel)]="model.meetingDate">
+            </div>
+          
 
             <hr>
-            <input class="form-control" [ngxTimepicker]="Timepicker" placeholder="Pick time">
-            <ngx-material-timepicker #Timepicker></ngx-material-timepicker>
+            <div class="form-group">    
+                <input class="form-control" id="meetingTime" [ngxTimepicker]="Timepicker" placeholder="Pick time" 
+                name="meetingTime" #usernumber="ngModel" [(ngModel)]="model.meetingTime">
+                <ngx-material-timepicker #Timepicker></ngx-material-timepicker>
+            </div>
+            
+            <div>
+                <button class="btn btn-primary btn-block btn-sm">Save</button>
+                
+            </div>
         </form>
+        <button class="btn btn-secondary btn-block btn-sm" (click)="Close()">Cancel</button>
+   
     </div>
-    <button class="btn btn-primary btn-block btn-sm">Save</button>
+
+
 </div>
