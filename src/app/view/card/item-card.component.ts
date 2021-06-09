@@ -22,7 +22,7 @@ export class ItemCardComponent {
   } 
   
   OpenVideoPopup(){
-    this.dialog.open(VideoComponent,{size:'md',backdrop:'static'});
+    this.dialog.open(VideoComponent,{size:'xl',windowClass: 'modal-video-xl'});
 } 
 
 BookMeetingWithStore(storeid){

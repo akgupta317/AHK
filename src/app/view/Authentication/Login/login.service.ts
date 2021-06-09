@@ -14,7 +14,7 @@ export class LoginService {
     }
 
     LoginUser(username:string, password:string):Observable<any> {
-        let LoginUser="http://localhost:50001/Logins/UserLogin";
+        let LoginUser="https://www.ahkapi.somee.com/Logins/UserLogin";
         let UserLoginModel={
             "username":username,
             "password":password

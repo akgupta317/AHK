@@ -14,7 +14,7 @@ export class ItemService {
     }
 
     GetStoreData(StoreId:number):Observable<any> {
-        let LoginUser="http://localhost:50001/Item/GetItemsByStoreId?storeId="+StoreId;
+        let LoginUser="https://www.ahkapi.somee.com/Item/GetItemsByStoreId?storeId="+StoreId;
         return this.http.get(LoginUser);
     }
 

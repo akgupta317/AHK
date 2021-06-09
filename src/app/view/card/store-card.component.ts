@@ -4,12 +4,14 @@ import {NgbModal} from '@ng-bootstrap/ng-bootstrap'
 import { VideoComponent } from '../video/video.component';
 import { Router } from '@angular/router';
 import { BookMeetingComponent } from '../book-meeting/book-meeting.component';
+import { ViewEncapsulation } from '@angular/core';
 
 
 @Component({
   selector: 'app-card',
   templateUrl: './store-card.component.html',
   styleUrls: ['./card.component.scss'],
+  encapsulation: ViewEncapsulation.None
 })
 export class CardComponent {
   @Input() card:any;
@@ -22,11 +24,11 @@ export class CardComponent {
   } 
   
   OpenVideoPopup(){
-    this.dialog.open(VideoComponent,{size:'md',backdrop:'static'});
+    this.dialog.open(VideoComponent,{ size: 'lg',windowClass: 'modal-video-xl'});
 } 
 
 BookMeetingWithStore(storeId){
-  const modalRef= this.dialog.open(BookMeetingComponent,{size:'md',backdrop:'static'});
+  const modalRef= this.dialog.open(BookMeetingComponent,{size:'md',backdrop:'static',windowClass: 'modal-video-xl'});
   modalRef.componentInstance.model.storeId = storeId;
 }
 
