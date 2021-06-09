@@ -1,1 +1,21 @@
-<full-calendar [options]="calendarOptions"></full-calendar>
+<!-- <full-calendar [options]="calendarOptions"></full-calendar> -->
+
+
+<div>
+    <div>My ID: {{myPeerID}}</div> 
+    <div>
+        <input type="text" id="loginName" placeholder="Enter Login Name">
+        <button (click)="Login()">Login</button><br>
+    </div>
+    <div>
+        Logged in Users:<br>
+        <div id="loggedInUsers"></div>
+    </div>
+    <input type="text" id="otherID" placeholder="the other PeerID">
+    <video #localVideo id="localVideo" autoplay muted></video>
+    <video #remoteVideo id="remoteVideo" autoplay></video>
+    <button id="btnCall" (click)="CallPerson()">Call</button>
+    <button id="btnMute" (click)="Mute()">Mute</button>
+    <button id="btnPause" (click)="PauseVideo()">Pause</button>
+    <button id="btnHangup" (click)="Hangup()">Hangup</button>
+</div> 

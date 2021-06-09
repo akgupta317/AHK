@@ -1,5 +1,5 @@
 import { Component, OnInit, AfterViewInit } from '@angular/core';
-import * as Peer from 'peerjs';
+import Peer from 'peerjs';
 import { SocketioService } from 'src/app/shared/services/socketio.service';
 
 @Component({
