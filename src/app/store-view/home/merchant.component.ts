@@ -10,7 +10,7 @@ export class MerchantComponent implements OnInit {
   constructor() { }
 
   ngOnInit() {
-    
+    //merchant after login
   }
 
 

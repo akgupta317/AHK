@@ -4,6 +4,7 @@ import { Injectable } from "@angular/core";
 import { Router } from "@angular/router";
 import { BehaviorSubject, Observable } from "rxjs";
 import { filter, map } from "rxjs/operators";
+import { environment } from "src/environments/environment";
 
 @Injectable()
 
@@ -14,7 +15,7 @@ export class ItemService {
     }
 
     GetStoreData(StoreId:number):Observable<any> {
-        let LoginUser="https://www.ahkapi.somee.com/Item/GetItemsByStoreId?storeId="+StoreId;
+        let LoginUser=environment.HOST_ENDPOINT+"Item/GetItemsByStoreId?storeId="+StoreId;
         return this.http.get(LoginUser);
     }
 

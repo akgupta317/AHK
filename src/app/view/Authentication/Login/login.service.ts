@@ -4,6 +4,7 @@ import { Injectable } from "@angular/core";
 import { Router } from "@angular/router";
 import { BehaviorSubject, Observable } from "rxjs";
 import { filter, map } from "rxjs/operators";
+import { environment } from "src/environments/environment";
 
 @Injectable()
 
@@ -14,7 +15,7 @@ export class LoginService {
     }
 
     LoginUser(username:string, password:string):Observable<any> {
-        let LoginUser="https://www.ahkapi.somee.com/Logins/UserLogin";
+        let LoginUser=environment.HOST_ENDPOINT+"Logins/UserLogin";
         let UserLoginModel={
             "username":username,
             "password":password

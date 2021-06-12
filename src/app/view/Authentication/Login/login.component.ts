@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ViewChild,ElementRef } from '@angular/core'
 import {Router} from "@angular/router"
+import { constrainPoint } from '@fullcalendar/angular';
 import { CookieService } from 'ngx-cookie-service';
 import { LoginService } from './login.service';
 
@@ -30,7 +31,12 @@ export class LoginComponent implements OnInit {
     
     this._loginService.LoginUser(this.model["usernumber"],this.model["password"]).subscribe(res=>{
       if(res){
-        this.router.navigate(['/home']);
+        localStorage.setItem('Context', JSON.stringify(res));
+         if(res["usertype"]==1){
+          this.router.navigate(['/merchantView']);
+        }else{
+          this.router.navigate(['/home']);
+        }  
       }else{
        window.alert("Incorrect Password!!");
       }

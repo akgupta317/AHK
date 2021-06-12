@@ -4,7 +4,9 @@
 
 export const environment = {
   production: false,
-  SOCKET_ENDPOINT:"https://dry-bastion-22479.herokuapp.com"
+  // SOCKET_ENDPOINT:"https://dry-bastion-22479.herokuapp.com",
+  SOCKET_ENDPOINT:"http://localhost:3000",
+  HOST_ENDPOINT:"http://localhost:50001/"
 };
 
 /*
