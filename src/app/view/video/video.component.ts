@@ -14,7 +14,6 @@ export class VideoComponent implements OnInit {
   constructor() { }
 
   ngOnInit() {    
-    this.socketService.setupSocketConnection() ;
     this.UpdateUserList();
   }
   ngAfterViewInit(){

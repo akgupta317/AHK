@@ -15,7 +15,7 @@ export class MeetingSchedulerComponent implements OnInit {
   constraints:any = {video: true, audio: false};
   private socketService = new SocketioService
     ngOnInit(){
-      this.socketService.setupSocketConnection() ;
+
       this.UpdateUserList();
     }
     calendarOptions: CalendarOptions = {
@@ -36,14 +36,19 @@ export class MeetingSchedulerComponent implements OnInit {
         this.peer = new Peer();
         setTimeout(() => {
           this.myPeerID=this.peer.id;//taking a while to fetch from the internet
-          this.socketService.login(this.myPeerID);
-        }, 1000);
+          console.log("tetx " +this.myPeerID);
+          var context=localStorage.getItem('Context');
+          var SocketData={
+            "Context":context,
+            "PeerId":this.myPeerID
+          }
+          this.socketService.MerchantLogin(SocketData);
+        }, 3000);
         this.peer.on('connection',function(connection:any){
           connection.on('data',function(data:any){
             console.log(data);        
           })
         });
-    
         var n =<any>navigator;
         n.getUserMedia = n.getUserMedia || n.webkitGetUserMedia || n.mozGetUserMedia;
         let constraints = this.constraints;
@@ -58,6 +63,7 @@ export class MeetingSchedulerComponent implements OnInit {
             console.log('Failed to get local stream' ,err);
           });
         });
+        
       }
     
       //function to make video calls

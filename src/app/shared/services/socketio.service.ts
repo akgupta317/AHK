@@ -10,14 +10,21 @@ export class SocketioService {
 
   socket:any ;
 
-  constructor() { }
-
-  setupSocketConnection(){
+  constructor() {
     this.socket = io(environment.SOCKET_ENDPOINT) ;
-  }
+   }
+
+
 
   login(data:string){
-    this.socket.emit('login',data);
+    console.log(data);
+    
+    this.socket.emit('Userlogin',{"Context":data,"SocketId":this.socket});
+  }
+
+  MerchantLogin(data:any){
+    console.log(data);
+    this.socket.emit('Storelogin',data);
   }
 
   GetLiveUsers(){
@@ -27,4 +34,26 @@ export class SocketioService {
     });
   });
  }
+
+ GetLiveStores(){
+  return Observable.create((observer:any) => {
+  this.socket.on('storeListChanged', (message:any) => {
+      observer.next(message);
+  });
+});
+}
+
+  FetchStores(){
+  return Observable.create((observer:any) => {
+  this.socket.emit('FetchStore');
+  });
+}
+
+  FetchStoresList(){
+  return Observable.create((observer:any) => {
+  this.socket.on('PrivatestoreListChanged', (message:any) => {
+      observer.next(message);
+  });
+});
+}
 }
