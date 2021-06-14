@@ -34,12 +34,12 @@ export class MeetingSchedulerComponent implements OnInit {
 
       ngAfterViewInit(){
 
-        //this.peer = new Peer();  
-        var  option:Peer.PeerJSOption={config:{iceServers:[
-          { urls: 'stun:stun.l.google.com:19302' },
-          { urls: 'turn:homeo@turn.bistri.com:80', credential: 'homeo' }
-        ]}}
-        this.peer = new Peer(option);
+        this.peer = new Peer();  
+        // var  option:Peer.PeerJSOption={config:{iceServers:[
+        //   { urls: 'stun:stun.l.google.com:19302' },
+        //   { urls: 'turn:homeo@turn.bistri.com:80', credential: 'homeo' }
+        // ]}}
+        // this.peer = new Peer(option);
         setTimeout(() => {
           this.myPeerID=this.peer.id;//taking a while to fetch from the internet
           console.log("tetx " +this.myPeerID);
