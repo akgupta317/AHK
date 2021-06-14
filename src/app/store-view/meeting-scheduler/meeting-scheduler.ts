@@ -123,7 +123,8 @@ export class MeetingSchedulerComponent implements OnInit {
     
       UpdateUserList(){
         this.socketService.GetLiveUsers().subscribe((users:any) =>{
-            console.log('component UpdateUserList: '+users);
+            console.log('component UpdateUserList: ');
+            console.log(users);
             (<HTMLDivElement>document.getElementById('loggedInUsers')).innerHTML='';
             users.forEach((user:any) => {
               (<HTMLDivElement>document.getElementById('loggedInUsers')).innerHTML += user + '<br>'
