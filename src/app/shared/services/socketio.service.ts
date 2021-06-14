@@ -18,8 +18,7 @@ export class SocketioService {
 
   login(data:string){
     console.log(data);
-    
-    this.socket.emit('Userlogin',{"Context":data,"SocketId":this.socket});
+    this.socket.emit('Userlogin',{"Context":data});
   }
 
   MerchantLogin(data:any){
