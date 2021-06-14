@@ -22,7 +22,7 @@ export class VideoComponent implements OnInit {
     this.peer = new Peer();
     setTimeout(() => {
       this.myPeerID=this.peer.id;//taking a while to fetch from the internet
-      this.socketService.login(this.myPeerID);
+      //this.socketService.login(this.myPeerID);
     }, 1000);
     this.peer.on('connection',function(connection:any){
       connection.on('data',function(data:any){
