@@ -14,7 +14,7 @@ export class VideoComponent implements OnInit {
   constructor() { }
 
   ngOnInit() {    
-    this.UpdateUserList();
+    
   }
   ngAfterViewInit(){
 
@@ -100,15 +100,7 @@ export class VideoComponent implements OnInit {
     this.socketService.login((<HTMLInputElement>document.getElementById('loginName')).value);
   }
 
-  UpdateUserList(){
-    this.socketService.GetLiveStores().subscribe((users:any) =>{
-        console.log('component UpdateUserList: '+users);
-        (<HTMLDivElement>document.getElementById('loggedInUsers')).innerHTML='';
-        users.forEach((user:any) => {
-          (<HTMLDivElement>document.getElementById('loggedInUsers')).innerHTML += user + '<br>'
-        });
-    })
-  }
+
 
 
 }

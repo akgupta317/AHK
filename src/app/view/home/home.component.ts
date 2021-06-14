@@ -19,7 +19,8 @@ export class HomeComponent implements OnInit {
   ngOnInit() {
     this._StoreService.GetStoreData().subscribe(res=>{
       this.cards=res;
-    })
+    });
+    this.UpdateStoreList();
   }
 
   ngAfterViewInit(){
@@ -27,5 +28,14 @@ export class HomeComponent implements OnInit {
     this.socketService.login(context);    
   }
 
+  UpdateStoreList(){
+    this.socketService.GetLiveStores().subscribe((store:any) =>{
+        console.log('component UpdatedStoreList: '+store);
+        (<HTMLDivElement>document.getElementById('loggedInUsers')).innerHTML='';
+        store.forEach((user:any) => {
+          (<HTMLDivElement>document.getElementById('loggedInUsers')).innerHTML += user + '<br>'
+        });
+    })
+  }
   
 }
