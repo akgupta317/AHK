@@ -32,6 +32,21 @@ export class HomeComponent implements OnInit {
     this.socketService.GetLiveStores().subscribe((stores:any) =>{
         console.log('component UpdatedStoreList: ');
         console.log(stores);
+        let connectionList=[];
+        stores.forEach(element => {
+          if(connectionList.filter(x=>x["storeUsername"]==store["username"]).length<=0){
+            var store=JSON.parse(JSON.stringify(element["Context"]))
+            connectionList.push({"storeUsername":store["username"],"storePeerId":element["PeerId"]});
+          }
+        });
+
+        this.cards.forEach(store => {
+          connectionList.forEach(storePeer => {
+           if(store["storeusername"]==storePeer["storeUsername"]){
+            store["PeerId"]=storePeer["storePeerId"];
+           }
+         });
+        });
         // (<HTMLDivElement>document.getElementById('loggedInUsers')).innerHTML='';
         // store.forEach((user:any) => {
         //   (<HTMLDivElement>document.getElementById('loggedInUsers')).innerHTML += user + '<br>'
