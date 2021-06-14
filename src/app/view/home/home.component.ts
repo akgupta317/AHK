@@ -34,8 +34,8 @@ export class HomeComponent implements OnInit {
         console.log(stores);
         let connectionList=[];
         stores.forEach(element => {
+          var store=JSON.parse(element["Context"])
           if(connectionList.filter(x=>x["storeUsername"]==store["username"]).length<=0){
-            var store=JSON.parse(element["Context"])
             connectionList.push({"storeUsername":store["username"],"storePeerId":element["PeerId"]});
           }
         });
