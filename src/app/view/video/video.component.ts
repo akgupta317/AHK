@@ -10,6 +10,7 @@ export class VideoComponent implements OnInit {
   peer:any;
   myPeerID:any; 
   constraints:any = {video: true, audio: false};
+  model: any = {}
   private socketService = new SocketioService
   constructor() { }
 
@@ -50,7 +51,8 @@ export class VideoComponent implements OnInit {
     var peer = this.peer;
     var localStream;
     var n =<any>navigator;
-    var otherID = (<HTMLInputElement>document.getElementById('otherID')).value;
+    //var otherID = (<HTMLInputElement>document.getElementById('otherID')).value;
+    var otherID =  this.model["store"]["PeerId"];
     var constraints = this.constraints;
       n.getUserMedia = n.getUserMedia || n.webkitGetUserMedia || n.mozGetUserMedia;
       n.getUserMedia(constraints, function(stream:MediaStream) {
@@ -95,10 +97,10 @@ export class VideoComponent implements OnInit {
     remoteVideo.srcObject=null;localVideo.srcObject=null
   }
 
-  Login(){
-    console.log('login fired');
-    this.socketService.login((<HTMLInputElement>document.getElementById('loginName')).value);
-  }
+  // Login(){
+  //   console.log('login fired');
+  //   this.socketService.login((<HTMLInputElement>document.getElementById('loginName')).value);
+  // }
 
 
 
