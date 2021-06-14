@@ -20,16 +20,11 @@ export class HomeComponent implements OnInit {
     this._StoreService.GetStoreData().subscribe(res=>{
       this.cards=res;
     })
-    this.socketService.FetchStoresList().subscribe(res=>{
-      this.store=res;
-    }); 
   }
 
   ngAfterViewInit(){
     var context=localStorage.getItem('Context');
-    this.socketService.login(context);
-    this.socketService.FetchStores();
-    
+    this.socketService.login(context);    
   }
 
   

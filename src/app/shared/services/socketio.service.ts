@@ -42,18 +42,4 @@ export class SocketioService {
   });
 });
 }
-
-  FetchStores(){
-  return Observable.create((observer:any) => {
-  this.socket.emit('FetchStore');
-  });
-}
-
-  FetchStoresList(){
-  return Observable.create((observer:any) => {
-  this.socket.on('PrivatestoreListChanged', (message:any) => {
-      observer.next(message);
-  });
-});
-}
 }

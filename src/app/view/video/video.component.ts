@@ -101,7 +101,7 @@ export class VideoComponent implements OnInit {
   }
 
   UpdateUserList(){
-    this.socketService.GetLiveUsers().subscribe((users:any) =>{
+    this.socketService.GetLiveStores().subscribe((users:any) =>{
         console.log('component UpdateUserList: '+users);
         (<HTMLDivElement>document.getElementById('loggedInUsers')).innerHTML='';
         users.forEach((user:any) => {
