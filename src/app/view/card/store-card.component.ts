@@ -23,8 +23,9 @@ export class CardComponent {
       this.dialog.open(ChatComponent,{size:'md',backdrop:'static'});
   } 
   
-  OpenVideoPopup(){
-    this.dialog.open(VideoComponent,{ size: 'lg',windowClass: 'modal-video-xl'});
+  OpenVideoPopup(store:any){
+    const modalRef=  this.dialog.open(VideoComponent,{ size: 'lg',windowClass: 'modal-video-xl'});
+    modalRef.componentInstance.model.store = store;
 } 
 
 BookMeetingWithStore(storeId){

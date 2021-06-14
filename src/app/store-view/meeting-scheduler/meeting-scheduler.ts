@@ -12,6 +12,7 @@ import { SocketioService } from 'src/app/shared/services/socketio.service';
 export class MeetingSchedulerComponent implements OnInit {
   peer:any;
   myPeerID:any; 
+  model: any = {}
   constraints:any = {video: true, audio: false};
   private socketService = new SocketioService
     ngOnInit(){
@@ -71,7 +72,8 @@ export class MeetingSchedulerComponent implements OnInit {
         var peer = this.peer;
         var localStream;
         var n =<any>navigator;
-        var otherID = (<HTMLInputElement>document.getElementById('otherID')).value;
+        // var otherID = (<HTMLInputElement>document.getElementById('otherID')).value;
+        var otherID =  this.model["store"]["PeerId"];
         var constraints = this.constraints;
           n.getUserMedia = n.getUserMedia || n.webkitGetUserMedia || n.mozGetUserMedia;
           n.getUserMedia(constraints, function(stream:MediaStream) {
@@ -116,19 +118,19 @@ export class MeetingSchedulerComponent implements OnInit {
         remoteVideo.srcObject=null;localVideo.srcObject=null
       }
     
-      Login(){
-        console.log('login fired');
-        this.socketService.login((<HTMLInputElement>document.getElementById('loginName')).value);
-      }
+      // Login(){
+      //   console.log('login fired');
+      //   this.socketService.login((<HTMLInputElement>document.getElementById('loginName')).value);
+      // }
     
       UpdateUserList(){
         this.socketService.GetLiveUsers().subscribe((users:any) =>{
             console.log('component UpdateUserList: ');
             console.log(users);
-            (<HTMLDivElement>document.getElementById('loggedInUsers')).innerHTML='';
-            users.forEach((user:any) => {
-              (<HTMLDivElement>document.getElementById('loggedInUsers')).innerHTML += user + '<br>'
-            });
+            // (<HTMLDivElement>document.getElementById('loggedInUsers')).innerHTML='';
+            // users.forEach((user:any) => {
+            //   (<HTMLDivElement>document.getElementById('loggedInUsers')).innerHTML += user + '<br>'
+            // });
         })
       }
 }
