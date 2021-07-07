@@ -20,6 +20,12 @@ export class HomeComponent implements OnInit {
     this._StoreService.GetStoreData().subscribe(res=>{
       this.cards=res;
     });
+    if (this._StoreService.subsVar==undefined) {    
+      this._StoreService.subsVar = this._StoreService.    
+      invokeFirstComponentFunction.subscribe((name:string) => {    
+        this.GetSearchedStoreData(name);    
+      });    
+    } 
   }
 
   ngAfterViewInit(){
@@ -32,10 +38,6 @@ export class HomeComponent implements OnInit {
 
   UpdateStoreList(){
     this.socketService.GetLiveStores().subscribe((stores:any) =>{
-        // console.log('component UpdatedStoreList Stores: ');
-        // console.log(stores);
-        // console.log('this.cards');
-        // console.log(this.cards);
         let connectionList=[];
         stores.forEach(element => {
           var store=JSON.parse(element["Context"])
@@ -59,5 +61,13 @@ export class HomeComponent implements OnInit {
         // });
     })
   }
+
+  GetSearchedStoreData(keywords:string){
+    this._StoreService.GetSearchedStoreData(keywords).subscribe(respose=>{
+      this.cards=respose;
+    })
+  }
+
+  
   
 }

@@ -1,4 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { SchedulerComponent } from '../scheduler/scheduler.component';
 
 @Component({
   selector: 'app-merchant-sub-header',
@@ -8,11 +10,14 @@ import { Component, Input, OnInit } from '@angular/core';
 export class MerchantSubHeaderComponent implements OnInit {
 
   @Input() recLiveUserCount:number;
-  constructor() { }
+  constructor(public dialog: NgbModal) { }
 
   ngOnInit() {
     
   }
-
+  showMeetings(){
+    const modalRef=  this.dialog.open(SchedulerComponent,{ size: 'lg',windowClass: 'modal-video-xl'});
+    // modalRef.componentInstance.model.store = store;
+  }
 
 }

@@ -39,6 +39,8 @@ import { ItemCardComponent } from './view/card/item-card.component';
 import { ItemService } from './view/item-home/item-home.service';
 import { BookMeetingService } from './view/book-meeting/book-meeting.service';
 import { UserContextService } from './shared/services/user-context.service';
+import { AccessDeniedComponent } from './view/Authentication/AccessDenaied/accessDenied.component';
+import { SchedulerComponent } from './store-view/scheduler/scheduler.component';
 
 
 
@@ -70,7 +72,9 @@ FullCalendarModule.registerPlugins([
     MeetingSchedulerComponent,
     ItemHomeComponent,
     BookMeetingComponent,
-    ItemCardComponent
+    ItemCardComponent,
+    AccessDeniedComponent,
+    SchedulerComponent
   ],
   imports: [
     BrowserModule,  

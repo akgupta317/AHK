@@ -8,6 +8,7 @@ import { TranslateService } from "src/app/shared/services/translate.service";
 import { ChatComponent } from "../chat/chat.component";
 import { ProfileComponent } from "../Authentication/Profile/profile.component";
 import { CookieService } from "ngx-cookie-service";
+import { StoreService } from "../home/home.service";
 declare var $: any;
 
 @Component({
@@ -18,6 +19,7 @@ declare var $: any;
 export class HeaderComponent implements OnInit {
   angularVersion = VERSION;
   isLoginButtonVisible:boolean;
+  isHomeVisible:boolean;
 
 
 
@@ -27,8 +29,10 @@ export class HeaderComponent implements OnInit {
     public translate: TranslateService,
     private themeService: ThemeService,
     private dialog: NgbModal,
-    private _cookieService:CookieService
+    private _cookieService:CookieService,
+    private _storeService:StoreService
   ) {
+    this.isHomeVisible=true;
     // console.log(translate.data);
   }
 
@@ -50,11 +54,16 @@ export class HeaderComponent implements OnInit {
   }
 
   OpenProfile(){
-   this.dialog.open(ProfileComponent,{size:'lg',windowClass: 'modal-xl'});
+   this.dialog.open(ProfileComponent);
 
   }
 
   NevigateToLogin(){
     this.router.navigate(["/login"]);
+  }
+
+  GetSearchResult(){
+    let keyword="Kharadi";
+    this._storeService.onFirstComponentButtonClick(keyword);
   }
 }

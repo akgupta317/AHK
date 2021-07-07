@@ -8,7 +8,7 @@
       <span> Avilible Hai Kya</span>
     </div>
     <div>
-      <button mat-button style="background-color: transparent;outline: none;" [routerLink]="'/home'" >Home</button>
+      <button mat-button style="background-color: transparent;outline: none;" [routerLink]="'/home'" *ngIf=this.isHomeVisible >Home</button>
     </div>
   </div>
 
@@ -16,6 +16,9 @@
 
   <div fxLayout="row" fxLayoutAlign="space-between center">
     <form class="example-form">
+      <button mat-icon-button (click)="GetSearchResult()">
+        <mat-icon>search</mat-icon> 
+      </button>
       <mat-form-field class="example-full-width">
         <mat-placeholder>
           <mat-icon>search</mat-icon>
