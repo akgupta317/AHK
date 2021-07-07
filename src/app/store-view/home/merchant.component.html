@@ -1,0 +1,76 @@
+
+<div class="container-fluid" > 
+    <div class="row">
+        <div class="col-10">
+            <app-merchant-sub-header [recLiveUserCount] = "liveUserCount" ></app-merchant-sub-header>
+        </div>    
+        <div class="col-2">
+            <button class="btn btn-primary mt-4" style="float: inline-end;" (click)="OpenChat()">Open Chat List</button>
+        </div>
+    </div>
+    <div >
+        <div>
+            <app-meeting-scheduler (liveUserCountEvent) = "GetLiveUserCount($event)"></app-meeting-scheduler>
+        </div>
+    </div>
+    
+    <div id="sidebarRight" class="border">
+        <div><button id="btnOpenChat" class="btn mr-20" (click)="CloseChat()" >X</button></div>
+        <div style="overflow-y: scroll;">
+            <div class="card card-header mt-5">
+                <div><span class="float-left" >User123</span> 
+                    <button class="float-right" id="btnUser123" (click)="ToggleChat($event)" >-</button>
+                </div>
+            </div>
+            <div id="User123Chat" class="card card-body" style="overflow-wrap: normal;;">
+                <div>This is chat</div>
+                <div>
+                    <input type="text" placeholder="Message">
+                    <button>Send</button>
+                </div>
+            </div>
+            <div >
+                <div class="card card-header">
+                    <div><span class="float-left" >User453</span> 
+                        <button class="float-right" id="btnUser453" (click)="ToggleChat($event)" >-</button>
+                    </div>
+                </div>
+                <div id="User453Chat" class="card card-body" style="overflow-wrap: normal;">
+                    <div>This is chat</div>
+                    <div>
+                        <input type="text" placeholder="Message">
+                        <button>Send</button>
+                    </div>
+                </div>
+                <div>
+                    <div class="card card-header">
+                        <div><span class="float-left" >User999</span> 
+                            <button class="float-right" id="btnUser999" (click)="ToggleChat($event)" >-</button>
+                        </div>
+                    </div>
+                    <div id="User999Chat" class="card card-body" style="overflow-wrap: normal;">
+                        <div>This is chat</div>
+                        <div>
+                            <input type="text" placeholder="Message">
+                            <button>Send</button>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="card card-header">
+                        <div><span class="float-left" >User777</span> 
+                            <button class="float-right" id="btnUser777" (click)="ToggleChat($event)" >-</button>
+                        </div>
+                    </div>
+                    <div id="User777Chat" class="card card-body" style="overflow-wrap: normal;">
+                        <div>This is chat</div>
+                        <div>
+                            <input type="text" placeholder="Message">
+                            <button>Send</button>
+                        </div>
+                    </div>
+                </div>
+    </div>
+</div>
+
+

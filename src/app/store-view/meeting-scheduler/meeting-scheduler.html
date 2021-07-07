@@ -1,0 +1,18 @@
+<!-- <full-calendar [options]="calendarOptions"></full-calendar> -->
+
+<div class="container-fluid border" style="height: 28em;" >
+    <div class="row " style="height:92%">
+        <div class="mw-25 mh-25">
+            <video #localVideo id="localVideo" autoplay muted></video>
+        </div>
+        <div class="mw-100 mh-100">
+            <video #remoteVideo id="remoteVideo" autoplay></video>
+        </div>
+    </div> 
+    <div style="height: 8%;" class="row align-baseline justify-content-center ">
+        <button id="btnCall" (click)="CallPerson()" class="btn btn-primary">Call</button>
+        <button id="btnMute" (click)="Mute()" class="ml-3 btn btn-primary">Mute</button>
+        <button id="btnPause" (click)="PauseVideo()" class="ml-3 btn btn-primary">Pause</button>
+        <button id="btnHangup" (click)="Hangup()" class="ml-3 btn btn-primary">Hangup</button>
+    </div>
+</div>

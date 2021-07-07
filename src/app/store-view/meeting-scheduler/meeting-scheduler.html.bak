@@ -1,0 +1,14 @@
+<!-- <full-calendar [options]="calendarOptions"></full-calendar> -->
+
+<div>
+    <div style="height: 100%;width: 100%;">
+        <video #localVideo width="160" height="120" id="localVideo" autoplay muted></video>
+        <video #remoteVideo id="remoteVideo" autoplay></video>
+    </div> 
+    <div style="width: 100%;text-align: center;">
+        <button id="btnCall" (click)="CallPerson()">Call</button>
+        <button id="btnMute" (click)="Mute()">Mute</button>
+        <button id="btnPause" (click)="PauseVideo()">Pause</button>
+        <button id="btnHangup" (click)="Hangup()">Hangup</button>
+    </div>
+</div>
