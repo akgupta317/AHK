@@ -1,5 +1,5 @@
 import { CalendarOptions } from '@fullcalendar/angular'; 
-import { Component, OnInit, AfterViewInit } from '@angular/core';
+import { Component, OnInit, AfterViewInit,Output, EventEmitter } from '@angular/core';
 import Peer from 'peerjs';
 import { SocketioService } from 'src/app/shared/services/socketio.service';
 
@@ -14,7 +14,9 @@ export class MeetingSchedulerComponent implements OnInit {
   myPeerID:any; 
   model: any = {}
   constraints:any = {video: true, audio: false};
+  @Output() liveUserCountEvent = new EventEmitter<any>();
   private socketService = new SocketioService
+
     ngOnInit(){
 
       this.UpdateUserList();
@@ -34,15 +36,19 @@ export class MeetingSchedulerComponent implements OnInit {
 
       ngAfterViewInit(){
 
-        this.peer = new Peer();  
-        // var  option:Peer.PeerJSOption={config:{iceServers:[
-        //   { urls: 'stun:stun.l.google.com:19302' },
-        //   { urls: 'turn:homeo@turn.bistri.com:80', credential: 'homeo' }
-        // ]}}
-        // this.peer = new Peer(option);
+        // this.peer = new Peer();  
+        var  option:Peer.PeerJSOption={config: {'iceServers': [
+          { urls: 'stun:stun.l.google.com:19302' },
+          { urls: 'stun:stun1.l.google.com:19302' },
+          { urls: 'stun:stun2.l.google.com:19302' },
+          { urls: 'stun:stun3.l.google.com:19302' },
+          { urls: 'stun:stun4.l.google.com:19302' }
+        ]
+      }}
+        this.peer = new Peer(option);
         setTimeout(() => {
           this.myPeerID=this.peer.id;//taking a while to fetch from the internet
-          console.log("tetx " +this.myPeerID);
+          //console.log("text " +this.myPeerID);
           var context=localStorage.getItem('Context');
           var SocketData={
             "Context":context,
@@ -52,7 +58,7 @@ export class MeetingSchedulerComponent implements OnInit {
         }, 3000);
         this.peer.on('connection',function(connection:any){
           connection.on('data',function(data:any){
-            console.log(data);        
+            //console.log(data);        
           })
         });
         var n =<any>navigator;
@@ -130,12 +136,14 @@ export class MeetingSchedulerComponent implements OnInit {
     
       UpdateUserList(){
         this.socketService.GetLiveUsers().subscribe((users:any) =>{
-            console.log('component UpdateUserList: ');
-            console.log(users);
+          console.log('users.length' + users.length);
+          this.liveUserCountEvent.emit(users.length);
+            //console.log('component Updated Users: ');
+            //console.log(users);
             // (<HTMLDivElement>document.getElementById('loggedInUsers')).innerHTML='';
             // users.forEach((user:any) => {
             //   (<HTMLDivElement>document.getElementById('loggedInUsers')).innerHTML += user + '<br>'
             // });
         })
       }
-}
+    }

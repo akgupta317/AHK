@@ -1,3 +1,4 @@
+import { style } from '@angular/animations';
 import { Component, OnInit } from '@angular/core';
 
 @Component({
@@ -11,6 +12,10 @@ export class QueriesComponent implements OnInit {
   ngOnInit() {
     
   }
+
+  // Collapse(){
+  //   // (<HTMLDivElement>document.getElementById("contactsContainer")).setAttribute("style","display:none");
+  // }
 
 
 }

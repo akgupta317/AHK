@@ -6,11 +6,11 @@ import { HomeComponent } from './view/home/home.component';
 import { ItemHomeComponent } from './view/item-home/home-item.component';
 
 const routes: Routes = [
-  { path: '', redirectTo: '/home', pathMatch: 'full' },
+   { path: '', redirectTo: '/home', pathMatch: 'full' },
    { path: 'home', component: HomeComponent },
    { path: 'merchantView', component: MerchantComponent },
    { path: 'itemView', component: ItemHomeComponent },
-   { path: 'login',  component: LoginComponent },
+   { path: 'login',  component: LoginComponent,pathMatch:'full' },
    { path: '**', component: LoginComponent }
 ]
 

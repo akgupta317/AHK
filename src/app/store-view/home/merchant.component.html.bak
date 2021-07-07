@@ -1,0 +1,11 @@
+<mat-grid-list cols="6" rowHeight="3:1">
+    <mat-grid-tile colspan="6" rowspan="1">
+        <app-merchant-sub-header [recLiveUserCount] = "liveUserCount"></app-merchant-sub-header>
+    </mat-grid-tile>
+    <mat-grid-tile colspan="5" rowspan="4" style="overflow: scroll;">
+        <app-meeting-scheduler (liveUserCountEvent) = "GetLiveUserCount($event)"></app-meeting-scheduler>
+       </mat-grid-tile>
+    <mat-grid-tile colspan="1" rowspan="4">
+        <app-home-merchant-queries></app-home-merchant-queries>
+    </mat-grid-tile>
+</mat-grid-list>

@@ -5,8 +5,8 @@
 export const environment = {
   production: false,
   SOCKET_ENDPOINT:"https://dry-bastion-22479.herokuapp.com",
-  //SOCKET_ENDPOINT:"http://localhost:3000",
-  HOST_ENDPOINT:"https://www.ahkapi.somee.com/"
+  // SOCKET_ENDPOINT:"http://localhost:5000",
+  HOST_ENDPOINT:"http://api.availablehaikya.in/"
 };
 
 /*

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, NgZone, OnInit } from '@angular/core';
 import { ViewChild,ElementRef } from '@angular/core'
 import {Router} from "@angular/router"
 import { constrainPoint } from '@fullcalendar/angular';
@@ -17,7 +17,10 @@ export class LoginComponent implements OnInit {
   model: any = {}
   auth2: any;
 
-  constructor(private router: Router,private _loginService:LoginService, private _cookieService:CookieService) { }
+
+
+
+  constructor(private router: Router,private _loginService:LoginService, private _cookieService:CookieService,private zone: NgZone) { }
 
   ngOnInit() {
     if(this._cookieService.check("Token")){
@@ -28,7 +31,7 @@ export class LoginComponent implements OnInit {
 
 
   login() {
-    
+
     this._loginService.LoginUser(this.model["usernumber"],this.model["password"]).subscribe(res=>{
       if(res){
         localStorage.setItem('Context', JSON.stringify(res));
@@ -36,7 +39,7 @@ export class LoginComponent implements OnInit {
           this.router.navigate(['/merchantView']);
         }else{
           this.router.navigate(['/home']);
-        }  
+        }
       }else{
        window.alert("Incorrect Password!!");
       }
@@ -45,7 +48,7 @@ export class LoginComponent implements OnInit {
 
   googleInitialize() {
     window['googleSDKLoaded'] = () => {
-      window['gapi'].load('auth2', () => {
+      window['gapi'].load('auth2', () =>{
         this.auth2 = window['gapi'].auth2.init({
           client_id: '58114179011-49ccglt8473efsh169fjk00bdk34ptcj.apps.googleusercontent.com',
           cookie_policy: 'single_host_origin',
@@ -67,13 +70,14 @@ export class LoginComponent implements OnInit {
         this.auth2.attachClickHandler(this.loginElement.nativeElement, {},
           (googleUser) => {
             let profile = googleUser.getBasicProfile();
-            console.log('Token || ' + googleUser.getAuthResponse().id_token);
-            console.log('Image URL: ' + profile.getImageUrl());
-            console.log('Email: ' + profile.getEmail());
-            
+            //console.log('Token || ' + googleUser.getAuthResponse().id_token);
+            //console.log('Image URL: ' + profile.getImageUrl());
+            //console.log('Email: ' + profile.getEmail());
+            this.zone.run(()=>this.router.navigate(['/home']));
           }, (error) => {
             alert(JSON.stringify(error, undefined, 2));
           });
-          this.router.navigate(['/home'])
+          
+
       }
 }

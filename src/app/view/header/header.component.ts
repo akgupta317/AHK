@@ -53,4 +53,8 @@ export class HeaderComponent implements OnInit {
    this.dialog.open(ProfileComponent,{size:'lg',windowClass: 'modal-xl'});
 
   }
+
+  NevigateToLogin(){
+    this.router.navigate(["/login"]);
+  }
 }

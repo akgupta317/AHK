@@ -20,18 +20,22 @@ export class HomeComponent implements OnInit {
     this._StoreService.GetStoreData().subscribe(res=>{
       this.cards=res;
     });
-    this.UpdateStoreList();
   }
 
   ngAfterViewInit(){
+    //console.log('after initialization');
     var context=localStorage.getItem('Context');
-    this.socketService.login(context);    
+    //console.log('socketservice login called.');
+    this.socketService.login(context);  
+    this.UpdateStoreList();  
   }
 
   UpdateStoreList(){
     this.socketService.GetLiveStores().subscribe((stores:any) =>{
-        console.log('component UpdatedStoreList: ');
-        console.log(stores);
+        // console.log('component UpdatedStoreList Stores: ');
+        // console.log(stores);
+        // console.log('this.cards');
+        // console.log(this.cards);
         let connectionList=[];
         stores.forEach(element => {
           var store=JSON.parse(element["Context"])
@@ -39,14 +43,16 @@ export class HomeComponent implements OnInit {
             connectionList.push({"storeUsername":store["username"],"storePeerId":element["PeerId"]});
           }
         });
-
-        this.cards.forEach(store => {
-          connectionList.forEach(storePeer => {
-           if(store["storeusername"]==storePeer["storeUsername"]){
-            store["PeerId"]=storePeer["storePeerId"];
-           }
-         });
-        });
+        
+        if(this.cards){
+          this.cards.forEach(store => {
+            connectionList.forEach(storePeer => {
+             if(store["storeusername"]==storePeer["storeUsername"]){
+              store["PeerId"]=storePeer["storePeerId"];
+             }
+           });
+          });
+        }
         // (<HTMLDivElement>document.getElementById('loggedInUsers')).innerHTML='';
         // store.forEach((user:any) => {
         //   (<HTMLDivElement>document.getElementById('loggedInUsers')).innerHTML += user + '<br>'

@@ -2,14 +2,14 @@
   "name": "ahk",
   "version": "0.0.0",
   "scripts": {
-    
     "ng": "ng",
     "heroku-postbuild": "ng build",
     "start": "node server.js",
     "build": "ng build",
     "test": "ng test",
     "lint": "ng lint",
-    "e2e": "ng e2e"
+    "e2e": "ng e2e",
+    "runLocal": "ng serve"
   },
   "private": true,
   "dependencies": {

@@ -19,19 +19,23 @@ export class VideoComponent implements OnInit {
   }
   ngAfterViewInit(){
 
-   this.peer = new Peer();
-  //  var  option:Peer.PeerJSOption={config:{iceServers:[
-  //   { urls: 'stun:stun.l.google.com:19302' },
-  //   { urls: 'turn:homeo@turn.bistri.com:80', credential: 'homeo' }
-  // ]}}
-  //this.peer = new Peer(option);
+  //  this.peer = new Peer();
+   var  option:Peer.PeerJSOption={config: {'iceServers': [
+    { urls: 'stun:stun.l.google.com:19302' },
+    { urls: 'stun:stun1.l.google.com:19302' },
+    { urls: 'stun:stun2.l.google.com:19302' },
+    { urls: 'stun:stun3.l.google.com:19302' },
+    { urls: 'stun:stun4.l.google.com:19302' }
+  ]
+}}
+  this.peer = new Peer(option);
     setTimeout(() => {
       this.myPeerID=this.peer.id;//taking a while to fetch from the internet
       //this.socketService.login(this.myPeerID);
     }, 1000);
     this.peer.on('connection',function(connection:any){
       connection.on('data',function(data:any){
-        console.log(data);        
+        // console.log(data);        
       })
     });
 

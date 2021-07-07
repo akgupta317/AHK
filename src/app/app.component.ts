@@ -22,7 +22,7 @@ export class AppComponent implements OnInit,OnDestroy {
   ngOnInit(){
     this.mediaSub=this.mediaObserver.asObservable().subscribe( (result:MediaChange[]) =>{
         result.forEach(element => {
-          console.log(element.mqAlias)
+          // console.log(element.mqAlias)
          });
         ;
       }

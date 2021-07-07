@@ -17,12 +17,12 @@ export class SocketioService {
 
 
   login(data:string){
-    console.log(data);
+    // console.log(data);
     this.socket.emit('Userlogin',{"Context":data});
   }
 
   MerchantLogin(data:any){
-    console.log(data);
+    // console.log(data);
     this.socket.emit('Storelogin',data);
   }
 
@@ -36,7 +36,10 @@ export class SocketioService {
 
  GetLiveStores(){
   return Observable.create((observer:any) => {
+    // console.log('storeListChanged In service');
   this.socket.on('storeListChanged', (message:any) => {
+    //console.log('storeListChanged below data received');
+    //console.log(message);
       observer.next(message);
   });
 });

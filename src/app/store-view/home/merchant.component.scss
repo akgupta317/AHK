@@ -2,3 +2,21 @@ mat-grid-tile {
     background: transparent;
     border-style: ridge;
   }
+
+  #sidebarRight{
+    height: 100%;
+    width: 0;
+    position: fixed;
+    z-index: 1;
+    top: 0;
+    right: 0;
+    background-color:#ffffff;
+    margin-top: 2%;
+    overflow-x: hidden;
+    transition: .5s;
+    padding-top: 60px;
+  }
+
+  #btnOpenChat{
+    float: right;margin-top: 0;
+  }
