@@ -20,6 +20,8 @@ export class HeaderComponent implements OnInit {
   angularVersion = VERSION;
   isLoginButtonVisible:boolean;
   isHomeVisible:boolean;
+  searchedText:any;
+  model: any = {}
 
 
 
@@ -63,7 +65,7 @@ export class HeaderComponent implements OnInit {
   }
 
   GetSearchResult(){
-    let keyword="Kharadi";
+    let keyword=this.model["searchedText"];
     this._storeService.onFirstComponentButtonClick(keyword);
   }
 }

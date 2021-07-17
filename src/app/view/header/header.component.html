@@ -20,11 +20,11 @@
         <mat-icon>search</mat-icon> 
       </button>
       <mat-form-field class="example-full-width">
-        <mat-placeholder>
-          <mat-icon>search</mat-icon>
+        <input id="searchedText" matInput placeholder="Search for brands,products near you"  name="searchedText" #searchedText="ngModel" [(ngModel)]="model.searchedText">
+        <!-- <mat-placeholder>
           <span>Search for brands,products near you</span>
         </mat-placeholder>
-        <input matInput />
+        <input matInput /> -->
       </mat-form-field>
 
       <button mat-icon-button class="example-icon favorite-icon" aria-label="Example icon-button with heart icon">

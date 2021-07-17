@@ -1,5 +1,6 @@
 import {Component, Input, OnInit} from '@angular/core';
 import { inherits } from 'util';
+import { CardManagerFilterPipe } from './card-manager-filter.pipe';
 
 @Component({
   selector: 'app-card-manager',
@@ -8,13 +9,18 @@ import { inherits } from 'util';
 })
 export class CardMaagerComponent implements OnInit{
 
-  @Input() cardsModel:any;;
+  @Input() cardsModel:any;
+  searchedText:any;
 
-
-constructor() {
+constructor(private _cardManagerFilterPipe:CardManagerFilterPipe) {
         // console.log(translate.data);
       }
-ngOnInit() {
- 
+  ngOnInit() {
+    if (this._cardManagerFilterPipe.subsVar==undefined) {    
+      this._cardManagerFilterPipe.subsVar = this._cardManagerFilterPipe.    
+      invokeFirstComponentFunction.subscribe((name:string) => {    
+        this.searchedText=name;
+      });    
+    } 
   }
 }
