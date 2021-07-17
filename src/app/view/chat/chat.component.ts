@@ -1,16 +1,104 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input, DoCheck } from '@angular/core';
+import Peer from "peerjs";
 
 @Component({
   selector: 'app-chat',
-  templateUrl: './chat.component.html'
+  templateUrl: './chat.component.html',
+  styleUrls: ['./chat.component.scss']
 })
 export class ChatComponent implements OnInit {
 
-  constructor() { }
+  @Input() card: any;
 
-  ngOnInit() {
-    
+  peer: Peer;
+  myID: string;
+  peerID: string = "";
+  messages: any = [];
+  connection: Peer.DataConnection;
+
+  ngOnInit(): void {
+
+    setTimeout(() => {
+      console.log(this.card["PeerId"]);
+      this.peerID = this.card["PeerId"];
+      if (!this.peerID) {
+        setTimeout(() => {
+          this.peerID = this.card["PeerId"];
+          this.connect();
+        }, 3000);
+      } else {
+        this.connect();
+      }
+    }, 5000);
+
+    this.peer = new Peer();
+
+    this.peer.on("open", (id: string) => {
+      this.myID = id;
+    });
+
+    // Don't think this event ever takes place since the user is 
+    //    always the one to initiate the connection
+    this.peer.on("connection", (conn: Peer.DataConnection) => {
+
+      if (conn.peer === this.connection.peer) {
+
+        console.log("Already connected to user");
+
+      } else {
+
+        this.peerID = conn.peer;
+        this.connection = conn;
+        console.log("Connection received");
+        this.ready();
+
+      }
+
+    });
   }
 
+  ready() {
+
+    this.connection.on("data", (data: string) => {
+      console.log("Received: ", data);
+      this.addMessage(data, false)
+    });
+
+    this.connection.on("close", () => {
+      console.log("Connection closed");
+      this.messages = [];
+    });
+
+  }
+
+  connect() {
+
+    console.log("Connecting to", this.peerID);
+
+    if (this.connection !== undefined && this.connection.peer === this.peerID) {
+      console.log("Already connected to user");
+    } else {
+      this.connection = this.peer.connect(this.peerID);
+      this.ready();
+    }
+
+  }
+
+  sendMessage() {
+    let message = (<HTMLInputElement>document.getElementById("message-input")).value;
+    this.connection.send(message);
+    this.addMessage(message, true);
+  }
+
+  closeConnection() {
+    this.connection.close();
+  }
+
+  addMessage(message: string, sent: boolean) {
+    this.messages.push({
+      text: message,
+      sent: sent
+    });
+  }
 
 }

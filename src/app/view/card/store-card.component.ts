@@ -19,9 +19,10 @@ export class CardComponent {
 
   }
 
-  OpenchatPopup(){
-      this.dialog.open(ChatComponent,{size:'md',backdrop:'static'});
-  } 
+  OpenchatPopup() {
+    const modalRef = this.dialog.open(ChatComponent, { size: 'md', backdrop: 'static' });
+    (<ChatComponent>modalRef.componentInstance).card = this.card;
+  }
   
   OpenVideoPopup(store:any){
     const modalRef=  this.dialog.open(VideoComponent,{ size: 'lg',windowClass: 'modal-video-xl'});
