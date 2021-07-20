@@ -35,6 +35,7 @@
     "angular2-datetimepicker": "^1.1.1",
     "express": "^4.17.1",
     "fullcalendar": "^5.7.0",
+    "howler": "^2.2.3",
     "jquery": "^3.6.0",
     "ngx-cookie-service": "^12.0.0",
     "ngx-material-timepicker": "^5.5.3",

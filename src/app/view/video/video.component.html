@@ -1,4 +1,11 @@
-<div>
+<div style="height: 100%;">
+    <div style="margin: 20px; border: 3px;text-align: center;">
+        <p>Before you call, please make sure:</p>
+        <div style="margin: 10px;">
+            <li>You are not any other video call.</li>
+            <li>If your device has a shutter, make sure to open it.</li>
+        </div>
+    </div>
     <!-- <div>My ID: {{myPeerID}}</div> 
     <div>
         <input type="text" id="loginName" placeholder="Enter Login Name">
@@ -10,7 +17,7 @@
     </div>
     <input type="text" id="otherID" placeholder="the other PeerID"> -->
     <video #localVideo width="160" height="120" id="localVideo" autoplay muted></video>
-    <video #remoteVideo id="remoteVideo" autoplay></video>
+    <video #remoteVideo width="640" height="480" id="remoteVideo" autoplay></video>
     <button id="btnCall" (click)="CallPerson()">Call</button>
     <button id="btnMute" (click)="Mute()">Mute</button>
     <button id="btnPause" (click)="PauseVideo()">Pause</button>

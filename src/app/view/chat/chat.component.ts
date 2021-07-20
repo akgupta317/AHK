@@ -18,6 +18,8 @@ export class ChatComponent implements OnInit {
 
   ngOnInit(): void {
 
+    // console.log(this.card);
+
     setTimeout(() => {
       console.log(this.card["PeerId"]);
       this.peerID = this.card["PeerId"];
@@ -25,11 +27,11 @@ export class ChatComponent implements OnInit {
         setTimeout(() => {
           this.peerID = this.card["PeerId"];
           this.connect();
-        }, 3000);
+        }, 2000);
       } else {
         this.connect();
       }
-    }, 5000);
+    }, 2000);
 
     this.peer = new Peer();
 
@@ -88,6 +90,7 @@ export class ChatComponent implements OnInit {
     let message = (<HTMLInputElement>document.getElementById("message-input")).value;
     this.connection.send(message);
     this.addMessage(message, true);
+    (<HTMLInputElement>document.getElementById("message-input")).value="";
   }
 
   closeConnection() {

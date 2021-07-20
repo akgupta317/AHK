@@ -9,6 +9,7 @@ import { StoreService } from './home.service';
   styleUrls: ['./home.component.scss']
 })
 export class HomeComponent implements OnInit {
+
   cards: any[];
   store: any[];
 

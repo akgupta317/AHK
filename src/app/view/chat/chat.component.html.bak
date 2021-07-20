@@ -1,0 +1,13 @@
+<div class="chat-container">
+    <p>My ID: {{myID}}</p>
+    <p>Peer ID: {{peerID}}</p>
+    <div class="chat-display">
+        <p *ngFor="let message of messages">
+            {{message.sent ? "Me" : "Them"}}: {{message.text}}</p>
+    </div>
+    <div class="chat-actions">
+        <input id="message-input" />
+        <button (click)="sendMessage()">Send</button>
+        <button (click)="closeConnection()">Close</button>
+    </div>
+</div>

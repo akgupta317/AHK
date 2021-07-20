@@ -121,6 +121,7 @@ export class MerchantComponent implements OnInit {
     let message = (<HTMLInputElement>document.getElementById(peerID)).value;
     this.connections[index].send(message);
     this.addMessage(peerID, message, true);
+    (<HTMLInputElement>document.getElementById(peerID)).value="";
   }
 
   closeConnection(peerID: string) {
@@ -145,7 +146,7 @@ export class MerchantComponent implements OnInit {
   ToggleChat(event: Event) {
     let button: HTMLButtonElement = event.target as HTMLButtonElement;
     let userName = button.id.replace('btn', '') + 'Chat';
-    let chatDiv = (<HTMLDivElement>document.getElementById(userName))
+    let chatDiv = (<HTMLDivElement>document.getElementById(userName));
     if (button.innerText == '+') {
       button.innerText = "-";
       chatDiv.style.display = "block";
