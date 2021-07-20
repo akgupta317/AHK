@@ -1,3 +1,4 @@
+
 <mat-toolbar style="max-width: 100%;">
 
   <div class="row">
@@ -5,36 +6,28 @@
       <button mat-icon-button class="example-icon" aria-label="Example icon-button with menu icon">
         <mat-icon>menu</mat-icon>
       </button>
-      <span> Avilible Hai Kya</span>
+      <!-- <span> AvailableHaiKya</span> -->
+      <button mat-button style="background-color: transparent;outline: none;">AvailableHaiKya</button>
     </div>
     <div>
       <button mat-button style="background-color: transparent;outline: none;" [routerLink]="'/home'" *ngIf=this.isHomeVisible >Home</button>
+      <button mat-button style="background-color: transparent;outline: none;">About Us</button>
+      <button mat-button style="background-color: transparent;outline: none;">Our Experience</button>
+      <button mat-button style="background-color: transparent;outline: none;">Contact Us</button>      
     </div>
+    
   </div>
 
-  <span class="example-spacer"></span>
-
-  <div fxLayout="row" fxLayoutAlign="space-between center">
+  <div fxLayout="row" style="float: right;">
     <form class="example-form">
       <button mat-icon-button (click)="GetSearchResult()">
         <mat-icon>search</mat-icon> 
       </button>
       <mat-form-field class="example-full-width">
-        <input id="searchedText" matInput placeholder="Search for brands,products near you"  name="searchedText" #searchedText="ngModel" [(ngModel)]="model.searchedText">
-        <!-- <mat-placeholder>
-          <span>Search for brands,products near you</span>
-        </mat-placeholder>
-        <input matInput /> -->
+        <input id="searchedText" matInput placeholder=""  name="searchedText" #searchedText="ngModel" [(ngModel)]="model.searchedText">
       </mat-form-field>
-
-      <button mat-icon-button class="example-icon favorite-icon" aria-label="Example icon-button with heart icon">
-        <mat-icon>favorite</mat-icon>
-      </button>
-      <button mat-icon-button class="example-icon" aria-label="Example icon-button with share icon">
-        <mat-icon>share</mat-icon>
-      </button>
       <button mat-button style="background-color: transparent;outline: none;" (click)="NevigateToLogin()" *ngIf="!this.isLoginButtonVisible" >Login</button>
-      <button mat-button style="background-color: transparent;outline: none;" (click)="OpenProfile()">Profile</button>
+      <!-- <button mat-button style="background-color: transparent;outline: none;" (click)="OpenProfile()">Profile</button> -->
     </form>
   </div>
 </mat-toolbar>

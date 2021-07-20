@@ -2,6 +2,10 @@
 
 <div class="container-fluid border" style="height: 28em;" >
     <div class="row " style="height:92%">
+        <div class="actions" *ngIf="incomingCall">
+            <button (click)="pickUpCall()">Pick Up</button>
+            <button (click)="hangUpIncomingCall()">Hang Up</button>
+        </div>
         <div class="mw-25 mh-25">
             <video #localVideo id="localVideo" autoplay muted></video>
         </div>

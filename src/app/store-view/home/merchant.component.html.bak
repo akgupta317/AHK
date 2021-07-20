@@ -1,11 +1,42 @@
-<mat-grid-list cols="6" rowHeight="3:1">
-    <mat-grid-tile colspan="6" rowspan="1">
-        <app-merchant-sub-header [recLiveUserCount] = "liveUserCount"></app-merchant-sub-header>
-    </mat-grid-tile>
-    <mat-grid-tile colspan="5" rowspan="4" style="overflow: scroll;">
-        <app-meeting-scheduler (liveUserCountEvent) = "GetLiveUserCount($event)"></app-meeting-scheduler>
-       </mat-grid-tile>
-    <mat-grid-tile colspan="1" rowspan="4">
-        <app-home-merchant-queries></app-home-merchant-queries>
-    </mat-grid-tile>
-</mat-grid-list>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-10">
+            <app-merchant-sub-header [recLiveUserCount]="liveUserCount"></app-merchant-sub-header>
+        </div>
+        <div class="col-2">
+            <button class="btn btn-primary mt-4" style="float: inline-end;" (click)="OpenChat()">Open Chat List <span class="badge badge-light">{{unread}}</span></button>
+        </div>
+    </div>
+    <div>
+        <div>
+            <app-meeting-scheduler (liveUserCountEvent)="GetLiveUserCount($event)" (peerIdEmit)="setPeerId($event)">
+            </app-meeting-scheduler>
+        </div>
+    </div>
+
+    <div id="sidebarRight" class="border">
+        <div><button id="btnOpenChat" class="btn mr-20" (click)="CloseChat()">X</button></div>
+
+        <div style="overflow-y: scroll;" *ngFor="let connection of connections" (click)="readChat(connection.peer)">
+            <div class="card card-header mt-5">
+                <div [id]="connection.peer.slice(0, 6)">
+                    <img class="float-left mr-1" [id]="connection.peer.slice(1,6)" width="30px" height="30px" 
+                        src="https://image.flaticon.com/icons/png/512/628/628586.png" />
+                    <span class="float-left">{{connection.peer}}</span>
+                    <button class="float-right" id="btnUser123" (click)="ToggleChat($event)">-</button>
+                </div>
+            </div>
+            <div class="card card-body" style="overflow-wrap: normal;;">
+                <div class="chat-display">
+                    <p *ngFor="let message of messages[connection.peer]">
+                        {{message.sent ? "Me" : "Them"}}: {{message.text}}</p>
+                </div>
+                <div>
+                    <input type="text" [id]="connection.peer" placeholder="Message">
+                    <button (click)="sendMessage(connection.peer)">Send</button>
+                    <button (click)="closeConnection(connection.peer)">Close</button>
+                </div>
+            </div>
+        </div>
+
+    </div>

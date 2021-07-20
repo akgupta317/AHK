@@ -1,6 +1,6 @@
 .chat-display {
-    background-color: #dfdfdf;
-    height: 300px;
+    background-color: white;
+    height: 350px;
     display: block;
   }
   
@@ -17,8 +17,9 @@
   }
   
   .chat-container {
-    max-width: 350px;
+    // max-width: 350px;
     padding: 5px;
+    background-color: #dfdfdf;
     border: 2px solid rgb(151, 151, 151);
   }
   

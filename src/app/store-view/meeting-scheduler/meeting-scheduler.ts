@@ -2,25 +2,38 @@ import { CalendarOptions } from '@fullcalendar/angular';
 import { Component, OnInit, AfterViewInit, Output, EventEmitter } from '@angular/core';
 import Peer from 'peerjs';
 import { SocketioService } from 'src/app/shared/services/socketio.service';
+import { Howl } from 'howler';
 
 @Component({
   selector: 'app-meeting-scheduler',
   templateUrl: './meeting-scheduler.html'
 })
 
-export class MeetingSchedulerComponent implements OnInit {
+export class MeetingSchedulerComponent implements OnInit, AfterViewInit {
+  
+  incomingCall: boolean;
   peer: any;
   myPeerID: any;
   model: any = {}
+  call: any;
+  incomingAudio: Howl;
+
   constraints: any = { video: true, audio: false };
   @Output() liveUserCountEvent = new EventEmitter<any>();
   @Output() peerIdEmit = new EventEmitter<Peer>();
-  private socketService = new SocketioService
+  private socketService = new SocketioService;
 
   ngOnInit() {
-
     this.UpdateUserList();
+    this.incomingCall = false;
+    this.incomingAudio = new Howl({
+      src: ["assets/audio/incoming-call.wav"],
+      loop: true,
+    });
+    console.log("done")
+    console.log(this.incomingAudio)
   }
+
   calendarOptions: CalendarOptions = {
     initialView: 'dayGridMonth',
     dateClick: this.handleDateClick.bind(this), // bind is important!
@@ -30,6 +43,7 @@ export class MeetingSchedulerComponent implements OnInit {
 
     ]
   };
+
   handleDateClick(arg) {
     alert('date click! ' + arg.dateStr)
   }
@@ -48,7 +62,9 @@ export class MeetingSchedulerComponent implements OnInit {
         ]
       }
     }
+
     this.peer = new Peer(option);
+
     setTimeout(() => {
       this.myPeerID = this.peer.id;//taking a while to fetch from the internet
       //console.log("text " +this.myPeerID);
@@ -58,18 +74,28 @@ export class MeetingSchedulerComponent implements OnInit {
         "Context": context,
         "PeerId": this.myPeerID
       }
+
       this.socketService.MerchantLogin(SocketData);
+
     }, 3000);
+
     this.peer.on('connection', function (connection: any) {
       connection.on('data', function (data: any) {
         //console.log(data);        
       })
     });
+
     var n = <any>navigator;
-    n.getUserMedia = n.getUserMedia || n.webkitGetUserMedia || n.mozGetUserMedia;
-    let constraints = this.constraints;
-    this.peer.on('call', function (call: any) {
-      n.getUserMedia(constraints, function (stream: any) {
+
+    // n.getUserMedia = n.getUserMedia || n.webkitGetUserMedia || n.mozGetUserMedia;
+    // let constraints = this.constraints;
+
+    this.peer.on('call', (call: any) => {
+      this.incomingCall = true;
+      this.incomingAudio.play()
+      this.call = call;
+
+      /*n.getUserMedia(constraints, function (stream: any) {
         call.answer(stream);
         (<HTMLVideoElement>document.getElementById('localVideo')).srcObject = stream;
         call.on('stream', function (remoteStream: any) {
@@ -77,9 +103,31 @@ export class MeetingSchedulerComponent implements OnInit {
         });
       }, function (err: any) {
         console.log('Failed to get local stream', err);
+      });*/
       });
-    });
 
+  }
+
+  pickUpCall() {
+    this.incomingCall = false;
+    this.incomingAudio.stop();
+
+    let n = <any>navigator;
+    n.getUserMedia = n.getUserMedia || n.webkitGetUserMedia || n.mozGetUserMedia;
+    n.getUserMedia(this.constraints, (stream: any) => {
+      this.call.answer(stream);
+      (<HTMLVideoElement>document.getElementById('localVideo')).srcObject = stream;
+      this.call.on('stream', function (remoteStream: any) {
+        (<HTMLVideoElement>document.getElementById('remoteVideo')).srcObject = remoteStream;
+      });
+    }, function (err: any) {
+      console.log('Failed to get local stream', err);
+    });
+  }
+
+  hangUpIncomingCall() {
+    this.incomingCall = false;
+    this.incomingAudio.stop();
   }
 
   //function to make video calls

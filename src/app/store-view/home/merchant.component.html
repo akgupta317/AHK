@@ -29,7 +29,7 @@
             <div class="card card-body" style="overflow-wrap: normal;;">
                 <div class="chat-display">
                     <p *ngFor="let message of messages[connection.peer]">
-                        {{message.sent ? "Me" : "Them"}}: {{message.text}}</p>
+                        {{message.sent ? "Me" : "Store"}}: {{message.text}}</p>
                 </div>
                 <div>
                     <input type="text" [id]="connection.peer" placeholder="Message">
