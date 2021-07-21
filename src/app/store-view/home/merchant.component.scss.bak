@@ -1,4 +1,0 @@
-mat-grid-tile {
-    background: transparent;
-    border-style: ridge;
-  }
