@@ -3,6 +3,7 @@ import { ViewChild,ElementRef } from '@angular/core'
 import {Router} from "@angular/router"
 import { constrainPoint } from '@fullcalendar/angular';
 import { CookieService } from 'ngx-cookie-service';
+import { HeaderService } from '../../header/header.service';
 import { LoginService } from './login.service';
 
 
@@ -20,7 +21,8 @@ export class LoginComponent implements OnInit {
 
 
 
-  constructor(private router: Router,private _loginService:LoginService, private _cookieService:CookieService,private zone: NgZone) { }
+  constructor(private router: Router,private _loginService:LoginService, private _cookieService:CookieService,
+    private zone: NgZone,private _headerService:HeaderService) { }
 
   ngOnInit() {
     if(this._cookieService.check("Token")){
@@ -34,11 +36,14 @@ export class LoginComponent implements OnInit {
 
     this._loginService.LoginUser(this.model["usernumber"],this.model["password"]).subscribe(res=>{
       if(res){
+        this.model={};
         localStorage.setItem('Context', JSON.stringify(res));
          if(res["usertype"]==1){
           this.router.navigate(['/merchantView']);
+          this._headerService.onLoginComplete(res);
         }else{
           this.router.navigate(['/home']);
+          this._headerService.onLoginComplete(res);
         }
       }else{
        window.alert("Incorrect Password!!");

@@ -42,6 +42,7 @@ import { UserContextService } from './shared/services/user-context.service';
 import { AccessDeniedComponent } from './view/Authentication/AccessDenaied/accessDenied.component';
 import { SchedulerComponent } from './store-view/scheduler/scheduler.component';
 import { CardManagerFilterPipe } from './view/card-manager/card-manager-filter.pipe';
+import { HeaderService } from './view/header/header.service';
 
 
 
@@ -96,7 +97,7 @@ FullCalendarModule.registerPlugins([
   ],
   providers: [MatDialog,{provide: MAT_DIALOG_DEFAULT_OPTIONS, useValue: {hasBackdrop: false}},MeetingSchedulerService,LoginService,
     CookieService,StoreService,ItemService,BookMeetingService,UserContextService,
-    CardManagerFilterPipe],
+    CardManagerFilterPipe,HeaderService],
   entryComponents:[ChatComponent],
   bootstrap: [AppComponent],
   exports: [],
