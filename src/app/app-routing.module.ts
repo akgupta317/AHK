@@ -1,5 +1,8 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { AboutUsComponent } from './about-us/about-us.component';
+import { ContactUsComponent } from './contact-us/contact-us.component';
+import { OurExperienceComponent } from './our-experience/our-experience.component';
 import { MerchantComponent } from './store-view/home/merchant.component';
 import { AccessDeniedComponent } from './view/Authentication/AccessDenaied/accessDenied.component';
 import { LoginComponent } from './view/Authentication/Login/login.component';
@@ -9,6 +12,9 @@ import { ItemHomeComponent } from './view/item-home/home-item.component';
 const routes: Routes = [
    { path: '', redirectTo: '/home', pathMatch: 'full' },
    { path: 'home', component: HomeComponent },
+   { path: 'ourexperience', component: OurExperienceComponent },
+   { path: 'aboutus', component: AboutUsComponent },
+   { path: 'contactus', component: ContactUsComponent },
    { path: 'merchantView', component: MerchantComponent },
    { path: 'itemView', component: ItemHomeComponent },
    { path: 'login',  component: LoginComponent,pathMatch:'full' },
