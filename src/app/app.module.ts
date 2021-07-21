@@ -42,6 +42,9 @@ import { UserContextService } from './shared/services/user-context.service';
 import { AccessDeniedComponent } from './view/Authentication/AccessDenaied/accessDenied.component';
 import { SchedulerComponent } from './store-view/scheduler/scheduler.component';
 import { CardManagerFilterPipe } from './view/card-manager/card-manager-filter.pipe';
+import { OurExperienceComponent } from './our-experience/our-experience.component';
+import { AboutUsComponent } from './about-us/about-us.component';
+import { ContactUsComponent } from './contact-us/contact-us.component';
 import { HeaderService } from './view/header/header.service';
 
 
@@ -77,7 +80,10 @@ FullCalendarModule.registerPlugins([
     ItemCardComponent,
     AccessDeniedComponent,
     SchedulerComponent,
-    CardManagerFilterPipe
+    CardManagerFilterPipe,
+    OurExperienceComponent,
+    AboutUsComponent,
+    ContactUsComponent
   ],
   imports: [
     BrowserModule,  
