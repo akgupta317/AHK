@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { CookieService } from 'ngx-cookie-service';
 import { SocketioService } from 'src/app/shared/services/socketio.service';
 import { StoreService } from './home.service';
@@ -13,11 +14,13 @@ export class HomeComponent implements OnInit {
   cards: any[];
   store: any[];
 
-  constructor(private _StoreService:StoreService,private socketService:SocketioService) { 
+  constructor(private _StoreService:StoreService,private socketService:SocketioService,
+    private router: Router) { 
 
   }
 
   ngOnInit() {
+    this.gotoHome();
     this._StoreService.GetStoreData().subscribe(res=>{
       this.cards=res;
     });
@@ -69,6 +72,12 @@ export class HomeComponent implements OnInit {
     })
   }
 
-  
+  gotoHome(){
+    if(localStorage["Context"]!=undefined && JSON.parse(localStorage["Context"])["usertype"]==1){
+      this.router.navigate(["/merchantView"]);
+    }else{
+      this.router.navigate(["/home"]);
+    };
+  }
   
 }

@@ -1,5 +1,6 @@
 import { stringify } from '@angular/compiler/src/util';
 import { Component, OnChanges, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import Peer from "peerjs"
 
 @Component({
@@ -19,12 +20,12 @@ export class MerchantComponent implements OnInit {
   unread: number;
   unreadChats: any = [];
 
-  constructor() {
+  constructor(private router: Router) {
     this.unread = 0;
   }
 
   ngOnInit() {
-
+    this.gotoHome();
   }
 
   readChat(peerID) {
@@ -154,5 +155,13 @@ export class MerchantComponent implements OnInit {
       button.innerText = "+";
       chatDiv.style.display = "none";
     }
+  }
+
+  gotoHome(){
+    if(localStorage["Context"]!=undefined && JSON.parse(localStorage["Context"])["usertype"]==1){
+      this.router.navigate(["/merchantView"]);
+    }else{
+      this.router.navigate(["/home"]);
+    };
   }
 }
