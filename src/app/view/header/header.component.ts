@@ -61,6 +61,7 @@ export class HeaderComponent implements OnInit {
   }
   logout() {
     // this.authService.logout();
+    this._cookieService.delete("Token","/",".availablehaikya.in",true,"None");
     this._cookieService.deleteAll();
     localStorage.clear()
     this.router.navigate(["/login"]);
