@@ -7,7 +7,8 @@
         <mat-icon>menu</mat-icon>
       </button> -->
       <!-- <span> AvailableHaiKya</span> -->
-      <button mat-button style="background-color: transparent;outline: none;">AvailableHaiKya</button>
+      <button mat-button style="background-color: transparent;outline: none;cursor: default;">AvailableHaiKya</button>
+      <!-- <h5 style="margin-left: 20px;">AvailableHaiKya</h5> -->
     </div>
     <div>
       <button mat-button style="background-color: transparent;outline: none;" (click)="gotoHome()" *ngIf=this.isHomeVisible >Home</button>
@@ -27,9 +28,10 @@
         <input id="searchedText" matInput placeholder=""  name="searchedText" #searchedText="ngModel" [(ngModel)]="model.searchedText">
       </mat-form-field>
       <button mat-button style="background-color: transparent;outline: none;" (click)="NevigateToLogin()" *ngIf="!this.isLoginButtonVisible" >Login</button>
+      <button mat-button style="background-color: transparent;outline: none;" *ngIf="this.isLoginButtonVisible">{{ProfileName}}</button>
       <button mat-button style="background-color: transparent;outline: none;" (click)="logout()" *ngIf="this.isLoginButtonVisible" >Logout</button>
       <!-- <button mat-button style="background-color: transparent;outline: none;" (click)="OpenProfile()" *ngIf="this.isLoginButtonVisible">{{ProfileName}}</button> -->
-       <button mat-button style="background-color: transparent;outline: none;" *ngIf="this.isLoginButtonVisible">{{ProfileName}}</button>
+       
     </form>
   </div>
 </mat-toolbar>
