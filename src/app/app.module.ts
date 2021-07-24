@@ -46,6 +46,7 @@ import { OurExperienceComponent } from './our-experience/our-experience.componen
 import { AboutUsComponent } from './about-us/about-us.component';
 import { ContactUsComponent } from './contact-us/contact-us.component';
 import { HeaderService } from './view/header/header.service';
+import { BlogsComponent } from './blogs/blogs.component';
 
 
 
@@ -83,7 +84,8 @@ FullCalendarModule.registerPlugins([
     CardManagerFilterPipe,
     OurExperienceComponent,
     AboutUsComponent,
-    ContactUsComponent
+    ContactUsComponent,
+    BlogsComponent
   ],
   imports: [
     BrowserModule,  
