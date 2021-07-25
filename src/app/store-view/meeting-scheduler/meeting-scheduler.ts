@@ -3,6 +3,7 @@ import { Component, OnInit, AfterViewInit, Output, EventEmitter } from '@angular
 import Peer from 'peerjs';
 import { SocketioService } from 'src/app/shared/services/socketio.service';
 import { Howl } from 'howler';
+import { hasUncaughtExceptionCaptureCallback } from 'process';
 
 @Component({
   selector: 'app-meeting-scheduler',
@@ -17,6 +18,7 @@ export class MeetingSchedulerComponent implements OnInit, AfterViewInit {
   model: any = {}
   call: any;
   incomingAudio: Howl;
+  inCall: boolean;
 
   constraints: any = { video: true, audio: false };
   @Output() liveUserCountEvent = new EventEmitter<any>();
@@ -24,14 +26,13 @@ export class MeetingSchedulerComponent implements OnInit, AfterViewInit {
   private socketService = new SocketioService;
 
   ngOnInit() {
+    this.inCall = false;
     this.UpdateUserList();
     this.incomingCall = false;
     this.incomingAudio = new Howl({
       src: ["assets/audio/incoming-call.wav"],
       loop: true,
     });
-    console.log("done")
-    console.log(this.incomingAudio)
   }
 
   calendarOptions: CalendarOptions = {
@@ -62,6 +63,13 @@ export class MeetingSchedulerComponent implements OnInit, AfterViewInit {
         ]
       }
     }
+    
+    /*if (localStorage.getItem("peer") != null) {
+      this.peer = JSON.parse(localStorage.getItem("peer"));
+    } else {
+      this.peer = new Peer(option);
+      localStorage.setItem("peer", JSON.stringify(this.peer))
+    }*/
 
     this.peer = new Peer(option);
 
@@ -79,21 +87,27 @@ export class MeetingSchedulerComponent implements OnInit, AfterViewInit {
 
     }, 3000);
 
-    this.peer.on('connection', function (connection: any) {
-      connection.on('data', function (data: any) {
-        //console.log(data);        
-      })
-    });
-
     var n = <any>navigator;
 
     // n.getUserMedia = n.getUserMedia || n.webkitGetUserMedia || n.mozGetUserMedia;
     // let constraints = this.constraints;
 
-    this.peer.on('call', (call: any) => {
-      this.incomingCall = true;
-      this.incomingAudio.play()
-      this.call = call;
+    this.peer.on('call', (call: Peer.MediaConnection) => {
+
+      if (this.inCall) {
+        alert("Another call declined.")
+        call.close();
+      } else {
+        this.incomingCall = true;
+        this.incomingAudio.play()
+        this.call = call;
+        console.log(this.call)
+        this.call.on("close", () => {
+          console.log("Closed call");
+          this.Hangup();
+        })
+      }
+
 
       /*n.getUserMedia(constraints, function (stream: any) {
         call.answer(stream);
@@ -131,6 +145,8 @@ export class MeetingSchedulerComponent implements OnInit, AfterViewInit {
   }
 
   //function to make video calls
+  // Not allowing functionality for the merchant??
+  
   CallPerson() {
     var peer = this.peer;
     var localStream;
@@ -149,6 +165,8 @@ export class MeetingSchedulerComponent implements OnInit, AfterViewInit {
       console.log('Failed to get local stream', err);
     });
   }
+
+
   //mute local microphone
   Mute() {
 

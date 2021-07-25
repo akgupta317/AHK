@@ -24,8 +24,7 @@ export class StoreService {
 
     GetStoreData():Observable<any> {
         let header = new HttpHeaders();
-        header = header.set('Access-Control-Allow-Headers', 'Content-Type').set('Access-Control-Allow-Headers','Content-Type').set("Access-Control-Allow-Origin","*");  
-        //header.set('Access-Control-Allow-Headers','Content-Type');
+        // header = header.set('Access-Control-Allow-Headers', 'Content-Type').set('Access-Control-Allow-Headers','Content-Type').set("Access-Control-Allow-Origin","*");  
         //.set("Access-Control-Allow-Methods","GET, POST, OPTIONS").set("Access-Control-Allow-Origin","*")
         let LoginUser=environment.HOST_ENDPOINT+"Stores/GetAllStores";
         

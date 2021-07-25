@@ -9,6 +9,7 @@ import { SocketioService } from 'src/app/shared/services/socketio.service';
 export class VideoComponent implements OnInit {
   peer:any;
   myPeerID:any; 
+  call: Peer.MediaConnection;
   constraints:any = {video: true, audio: false};
   model: any = {}
   private socketService = new SocketioService
@@ -17,6 +18,7 @@ export class VideoComponent implements OnInit {
   ngOnInit() {    
     
   }
+
   ngAfterViewInit(){
 
   //  this.peer = new Peer();
@@ -56,20 +58,36 @@ export class VideoComponent implements OnInit {
   }
 
   //function to make video calls
-  CallPerson() {
+  CallPerson() {    
+
+    let callReceived: boolean = false;
     var peer = this.peer;
     var localStream;
     var n =<any>navigator;
     //var otherID = (<HTMLInputElement>document.getElementById('otherID')).value;
     var otherID =  this.model["store"]["PeerId"];
     var constraints = this.constraints;
-      n.getUserMedia = n.getUserMedia || n.webkitGetUserMedia || n.mozGetUserMedia;
-      n.getUserMedia(constraints, function(stream:MediaStream) {
+    n.getUserMedia = n.getUserMedia || n.webkitGetUserMedia || n.mozGetUserMedia;
+      n.getUserMedia(constraints, (stream:MediaStream) => {
         var call = peer.call(otherID, stream);
+        this.call = call;
+        setTimeout(() => {
+          console.log("Call", callReceived);
+          if (!callReceived) {
+            alert("Call declined.")
+          }
+        }, 5000);
         (<HTMLVideoElement>document.getElementById('localVideo')).srcObject=stream;
         call.on('stream', function(remoteStream:MediaStream) {
+          callReceived = true;
           (<HTMLVideoElement>document.getElementById('remoteVideo')).srcObject = remoteStream;
         });
+
+        call.on("close", () => {
+          this.Hangup();
+          console.log("Closed call")
+        });
+
       }, function(err:any) {
         console.log('Failed to get local stream' ,err);
       });
@@ -104,6 +122,7 @@ export class VideoComponent implements OnInit {
     (<MediaStream>localVideo.srcObject).getTracks().forEach(track=>track.stop());
     (<MediaStream>remoteVideo.srcObject).getTracks().forEach(track=>track.stop());
     remoteVideo.srcObject=null;localVideo.srcObject=null
+    this.call.close();
   }
 
   // Login(){
