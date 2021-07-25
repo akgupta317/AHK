@@ -1,20 +1,51 @@
-
-<mat-toolbar style="max-width: 100%;">
+<div class="container-fluid">
+  <nav class="navbar navbar-expand-lg navbar-light bg-light">
+      <a class="navbar-brand" href="#">AvailableHaiKya</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item ">
+            <a class="nav-link" href="#" (click)="gotoHome()" *ngIf=this.isHomeVisible>Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" [routerLink]="'/ourexperience'">Genesis</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" [routerLink]="'/blogs'">Blogs</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" [routerLink]="'/contactus'">Contact Us</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" [routerLink]="'/login'" *ngIf="!this.isLoginButtonVisible">Login</a>
+          </li>
+        </ul>
+      </div>
+      <div style="float: right;" class="form-inline">
+        <input id="searchedText"  placeholder="Search"  name="searchedText" #searchedText="ngModel" [(ngModel)]="model.searchedText">
+        <button mat-button style="background-color: transparent;outline: none;" *ngIf="this.isLoginButtonVisible">{{ProfileName}}</button>
+        <button mat-button style="background-color: transparent;outline: none;" (click)="logout()" *ngIf="this.isLoginButtonVisible" >Logout</button>
+      </div>
+    </nav>
+</div>
+<!-- <mat-toolbar style="max-width: 100%;">
 
   <div class="row">
     <div>
-      <!-- <button mat-icon-button class="example-icon" aria-label="Example icon-button with menu icon">
+       <button mat-icon-button class="example-icon" aria-label="Example icon-button with menu icon">
         <mat-icon>menu</mat-icon>
-      </button> -->
-      <!-- <span> AvailableHaiKya</span> -->
+      </button> 
+       <span> AvailableHaiKya</span>
       <button mat-button style="background-color: transparent;outline: none;cursor: default;">AvailableHaiKya</button>
-      <!-- <h5 style="margin-left: 20px;">AvailableHaiKya</h5> -->
+       <h5 style="margin-left: 20px;">AvailableHaiKya</h5>
     </div>
     <div>
       <button mat-button style="background-color: transparent;outline: none;" (click)="gotoHome()" *ngIf=this.isHomeVisible >Home</button>
       <button mat-button style="background-color: transparent;outline: none;" [routerLink]="'/ourexperience'" >Genesis</button>
       <button mat-button style="background-color: transparent;outline: none;" [routerLink]="'/blogs'" >Blogs</button>
-      <!-- <button mat-button style="background-color: transparent;outline: none;" [routerLink]="'/aboutus'">About Us</button> -->
+       <button mat-button style="background-color: transparent;outline: none;" [routerLink]="'/aboutus'">About Us</button> 
       <button mat-button style="background-color: transparent;outline: none;" [routerLink]="'/contactus'">Contact Us</button>      
     </div>
     
@@ -31,8 +62,8 @@
       <button mat-button style="background-color: transparent;outline: none;" (click)="NevigateToLogin()" *ngIf="!this.isLoginButtonVisible" >Login</button>
       <button mat-button style="background-color: transparent;outline: none;" *ngIf="this.isLoginButtonVisible">{{ProfileName}}</button>
       <button mat-button style="background-color: transparent;outline: none;" (click)="logout()" *ngIf="this.isLoginButtonVisible" >Logout</button>
-      <!-- <button mat-button style="background-color: transparent;outline: none;" (click)="OpenProfile()" *ngIf="this.isLoginButtonVisible">{{ProfileName}}</button> -->
+       <button mat-button style="background-color: transparent;outline: none;" (click)="OpenProfile()" *ngIf="this.isLoginButtonVisible">{{ProfileName}}</button> 
        
     </form>
   </div>
-</mat-toolbar>
+</mat-toolbar> -->

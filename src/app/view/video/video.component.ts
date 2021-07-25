@@ -2,6 +2,7 @@ import { Component, OnInit, AfterViewInit } from '@angular/core';
 import Peer from 'peerjs';
 import { SocketioService } from 'src/app/shared/services/socketio.service';
 
+
 @Component({
   selector: 'app-video',
   templateUrl: './video.component.html'
@@ -12,6 +13,7 @@ export class VideoComponent implements OnInit {
   call: Peer.MediaConnection;
   constraints:any = {video: true, audio: false};
   model: any = {}
+  
   private socketService = new SocketioService
   constructor() { }
 
@@ -125,6 +127,11 @@ export class VideoComponent implements OnInit {
     this.call.close();
   }
 
+
+  CloseWindow(){
+    // this.activeModal
+    
+  }
   // Login(){
   //   console.log('login fired');
   //   this.socketService.login((<HTMLInputElement>document.getElementById('loginName')).value);
