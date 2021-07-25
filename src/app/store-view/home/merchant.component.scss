@@ -1,3 +1,6 @@
+$my-msg-color: rgb(159, 205, 223);
+$store-msg-color: rgb(178, 238, 230);
+
 mat-grid-tile {
   background: transparent;
   border-style: ridge;
@@ -32,4 +35,41 @@ mat-grid-tile {
   border-radius: 50%;
   background-color: #002238;
   padding: 0.2em 0.4em;
+}
+
+.messages {
+  overflow: auto;
+  width: 100%;
+  height: 300px;
+  display: flex;
+  flex-direction: column;
+
+  .my-msg {
+    align-self: flex-end;
+    border: 1px solid $my-msg-color;
+    background-color: $my-msg-color;
+    border-radius: 20px;
+    width: 200px;
+    margin: 5px 0;
+    padding: 1em;
+  }
+  .store-msg {
+    align-self: flex-start;
+    margin: 5px 0;
+    width: 200px;
+    border-radius: 20px;
+    border: 1px solid $store-msg-color;
+    background-color: $store-msg-color;
+    padding: 1em;
+  }
+}
+
+.chat-actions {
+  display: flex;
+  input {
+    margin-right: 3px;
+  }
+  button {
+    margin: 2px;
+  }
 }

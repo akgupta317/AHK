@@ -1,13 +1,22 @@
-<div class="chat-container">
-    <p>{{card.storename}}: {{card.location}}</p>
-    <p *ngIf="peerID">Ready</p>
-    <div class="chat-display">
-        <p *ngFor="let message of messages">
-            {{message.sent ? "Me" : "Store"}}: {{message.text}}</p>
+<div class="chat">
+    <div class="modal-header">
+        <h4 class="modal-title">{{card.storename}}: {{card.location}}</h4>
+        <button type="button" class="close" aria-label="Close" (click)="activeModal.dismiss('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
     </div>
-    <div class="chat-actions">
-        <input id="message-input" />
-        <button (click)="sendMessage()">Send</button>
-        <button (click)="closeConnection()">Close</button>
+    <div class="modal-body overflow-auto h-4 message-display">
+        <span *ngIf="!peerID; else messageDiv" class="connecting-text">Connecting... </span>
+        <ng-template #messageDiv>
+            <div class="messages">
+                <div *ngFor="let message of messages" [class]="message.sent ? 'my-msg' : 'store-msg'">
+                {{message.text}}</div>
+            </div>
+        </ng-template>
+    </div>
+    <div class="modal-footer">
+        <input class="form-control" id="message-input" />
+        <button type="button" class="btn btn-primary" (click)="sendMessage()">Send</button>
+        <button type="button" class="btn btn-outline-dark" (click)="activeModal.close('Close click')">Close</button>
     </div>
 </div>
