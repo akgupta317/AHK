@@ -1,5 +1,5 @@
 import { stringify } from '@angular/compiler/src/util';
-import { Component, OnChanges, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import Peer from "peerjs"
 
@@ -11,14 +11,16 @@ import Peer from "peerjs"
 export class MerchantComponent implements OnInit {
 
   liveUserCount: number = 0;
-  peer: Peer;
+  peer: Peer = null;
   myID: string;
   otherID: string = "";
   messages: any = {}
   connections: any = [];
-  connectionsArray: any;
+  // connectionsArray: any;
   unread: number;
   unreadChats: any = [];
+  peerIDs: string[] = [];
+  doReconnect: boolean = false;
 
   constructor(private router: Router) {
     this.unread = 0;
@@ -26,6 +28,20 @@ export class MerchantComponent implements OnInit {
 
   ngOnInit() {
     this.gotoHome();
+    if (localStorage.getItem("peerIDs") != null) {
+      this.peerIDs = JSON.parse(localStorage.getItem("peerIDs"));
+      this.doReconnect = true;
+    }
+    console.log(this.peerIDs);
+  }
+
+  reconnect() {
+    this.messages = JSON.parse(localStorage.getItem("messages")) || {};
+    for (let i = 0; i < this.peerIDs.length; i++) {
+      let conn = this.peer.connect(this.peerIDs[i]);
+      this.connections.push(conn);
+      this.ready(conn);
+    }
   }
 
   readChat(peerID) {
@@ -49,6 +65,10 @@ export class MerchantComponent implements OnInit {
     this.peer = peer;
     this.myID = peer.id;
 
+    if (this.doReconnect) {
+      this.reconnect();
+    }
+
     this.peer.on("connection", (conn: Peer.DataConnection) => {
 
       // Check if peer attribute of connection is present in the array of connections
@@ -58,23 +78,22 @@ export class MerchantComponent implements OnInit {
         console.log("Already connected to user");
       } else {
         this.connections.push(conn);
+        this.peerIDs.push(conn.peer);
+        localStorage.setItem("peerIDs", JSON.stringify(this.peerIDs));
         console.log("Connection received");
         this.ready(conn);
       }
     });
   }
 
-  createArray() {
+  /*createArray() {
     let keys = Object.keys(this.connections);
     for (let i = 0; i < keys.length; i++) {
       this.connectionsArray.push(this.connections[keys[i]]);
     }
-  }
+  }*/
 
   ready(conn) {
-
-    // let index = this.connections.length - 1
-    // let connection = this.connections[index];
 
     conn.on("data", (data: string) => {
       console.log("Received: ", data);
@@ -86,7 +105,10 @@ export class MerchantComponent implements OnInit {
       let index = this.connections.findIndex((c:Peer.DataConnection) => c.peer === conn.peer);
       console.log(index);
       this.connections.splice(index, 1);
+      this.peerIDs.splice(index, 1);
+      localStorage.setItem("peerIDs", JSON.stringify(this.peerIDs));
       delete this.messages[conn.peer];
+      localStorage.setItem("messages", JSON.stringify(this.messages));
     });
 
   }
@@ -103,6 +125,8 @@ export class MerchantComponent implements OnInit {
         sent: sent
       });
     }
+
+    localStorage.setItem("messages", JSON.stringify(this.messages));
   }
 
   // Won't really allow the merchant to be able to connect with shoppers

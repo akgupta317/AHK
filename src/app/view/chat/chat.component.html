@@ -1,6 +1,6 @@
 <div class="chat-container">
-    <p>My ID: {{myID}}</p>
-    <p>Peer ID: {{peerID}}</p>
+    <p>{{card.storename}}: {{card.location}}</p>
+    <p *ngIf="peerID">Ready</p>
     <div class="chat-display">
         <p *ngFor="let message of messages">
             {{message.sent ? "Me" : "Store"}}: {{message.text}}</p>

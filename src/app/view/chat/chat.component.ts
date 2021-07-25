@@ -1,4 +1,5 @@
 import { Component, OnInit, Input, DoCheck } from '@angular/core';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import Peer from "peerjs";
 
 @Component({
@@ -15,9 +16,13 @@ export class ChatComponent implements OnInit {
   peerID: string = "";
   messages: any = [];
   connection: Peer.DataConnection;
+  activeModal: NgbActiveModal;
+
+  constructor(activeModal: NgbActiveModal) {
+    this.activeModal = activeModal;
+  }
 
   ngOnInit(): void {
-
     // console.log(this.card);
 
     setTimeout(() => {
@@ -42,6 +47,11 @@ export class ChatComponent implements OnInit {
     // Don't think this event ever takes place since the user is 
     //    always the one to initiate the connection
     this.peer.on("connection", (conn: Peer.DataConnection) => {
+
+      if (localStorage.getItem("messages") != null) {
+        console.log("bruh")
+        this.messages = JSON.parse(localStorage.getItem("messages"));
+      }
 
       if (conn.peer === this.connection.peer) {
 
@@ -94,6 +104,7 @@ export class ChatComponent implements OnInit {
   }
 
   closeConnection() {
+    this.activeModal.close();
     this.connection.close();
   }
 
@@ -102,6 +113,7 @@ export class ChatComponent implements OnInit {
       text: message,
       sent: sent
     });
+    localStorage.setItem("messages", JSON.stringify(this.messages));
   }
 
 }
