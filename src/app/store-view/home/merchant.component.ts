@@ -96,14 +96,12 @@ export class MerchantComponent implements OnInit {
   ready(conn) {
 
     conn.on("data", (data: string) => {
-      console.log("Received: ", data);
       this.addMessage(conn.peer, data, false);
       this.unreadChat(conn.peer);
     });
 
     conn.on("close", () => {
       let index = this.connections.findIndex((c:Peer.DataConnection) => c.peer === conn.peer);
-      console.log(index);
       this.connections.splice(index, 1);
       this.peerIDs.splice(index, 1);
       localStorage.setItem("peerIDs", JSON.stringify(this.peerIDs));
