@@ -1,25 +1,24 @@
-<div style="height: 100%;">
-    <div style="margin: 20px; border: 3px;text-align: center;">
+<div style="float: right;">
+    <button id="btnOpenChat" class="btn mr-20" (click)="CloseWindow()">X</button>
+</div>
+<div>
+    <div style="margin: 20px; border: 3px;">
         <p>Before you call, please make sure:</p>
         <div style="margin: 10px;">
             <li>You are not any other video call.</li>
             <li>If your device has a shutter, make sure to open it.</li>
+            <li>Ensure enough light from where you are calling.</li>
         </div>
     </div>
-    <!-- <div>My ID: {{myPeerID}}</div> 
-    <div>
-        <input type="text" id="loginName" placeholder="Enter Login Name">
-        <button (click)="Login()">Login</button><br>
+    <div class="row block">
+        <video #localVideo width="160" height="120" id="localVideo" autoplay muted></video>
+        <video #remoteVideo id="remoteVideo" autoplay></video>
     </div>
-    <div>
-        Logged in Users:<br>
-        <div id="loggedInUsers"></div>
+    <div style="text-align: center;">
+        <button type="button" class="btn" id="btnCall" (click)="CallPerson()">Call</button>
+        <button type="button" class="btn" id="btnMute" (click)="Mute()">Mute</button>
+        <button type="button" class="btn" id="btnPause" (click)="PauseVideo()">Pause</button>
+        <button type="button" class="btn" id="btnHangup" (click)="Hangup()">Hangup</button>
     </div>
-    <input type="text" id="otherID" placeholder="the other PeerID"> -->
-    <video #localVideo width="160" height="120" id="localVideo" autoplay muted></video>
-    <video #remoteVideo width="640" height="480" id="remoteVideo" autoplay></video>
-    <button id="btnCall" (click)="CallPerson()">Call</button>
-    <button id="btnMute" (click)="Mute()">Mute</button>
-    <button id="btnPause" (click)="PauseVideo()">Pause</button>
-    <button id="btnHangup" (click)="Hangup()">Hangup</button>
+    
 </div> 
