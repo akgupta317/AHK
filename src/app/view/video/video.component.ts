@@ -1,6 +1,8 @@
 import { Component, OnInit, AfterViewInit } from '@angular/core';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import Peer from 'peerjs';
 import { SocketioService } from 'src/app/shared/services/socketio.service';
+
 
 
 @Component({
@@ -15,7 +17,7 @@ export class VideoComponent implements OnInit {
   model: any = {}
   
   private socketService = new SocketioService
-  constructor() { }
+  constructor(private activeModal:NgbActiveModal) { }
 
   ngOnInit() {    
     
@@ -129,7 +131,7 @@ export class VideoComponent implements OnInit {
 
 
   CloseWindow(){
-    // this.activeModal
+    this.activeModal.close();
     
   }
   // Login(){
