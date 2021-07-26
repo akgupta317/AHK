@@ -24,7 +24,7 @@
         </ul>
       </div>
       <div style="float: right;" class="form-inline">
-        <input id="searchedText"  placeholder="Search"  name="searchedText" #searchedText="ngModel" [(ngModel)]="model.searchedText">
+        <input id="searchedText"  placeholder="Search"  name="searchedText"  (keydown.enter)="GetSearchResult()"   [(ngModel)]="searchedText">
         <button mat-button style="background-color: transparent;outline: none;" *ngIf="this.isLoginButtonVisible">{{ProfileName}}</button>
         <button mat-button style="background-color: transparent;outline: none;" (click)="logout()" *ngIf="this.isLoginButtonVisible" >Logout</button>
       </div>

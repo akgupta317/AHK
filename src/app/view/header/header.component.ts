@@ -42,6 +42,7 @@ export class HeaderComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.searchedText="";
     this.isLoginButtonVisible=this._cookieService.check("Token");
     if(localStorage["Context"]!=undefined){
       this.ProfileName= JSON.parse(localStorage["Context"])["username"];
@@ -87,7 +88,7 @@ export class HeaderComponent implements OnInit {
   }
 
   GetSearchResult(){
-    let keyword=this.model["searchedText"];
+    let keyword=this.searchedText;
     this._storeService.onFirstComponentButtonClick(keyword);
   }
 
