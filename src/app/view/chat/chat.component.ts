@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, DoCheck } from '@angular/core';
+import { Component, OnInit, Input, OnDestroy } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import Peer from "peerjs";
 
@@ -7,7 +7,7 @@ import Peer from "peerjs";
   templateUrl: './chat.component.html',
   styleUrls: ['./chat.component.scss']
 })
-export class ChatComponent implements OnInit {
+export class ChatComponent implements OnInit, OnDestroy {
 
   @Input() card: any;
 
@@ -20,6 +20,11 @@ export class ChatComponent implements OnInit {
 
   constructor(activeModal: NgbActiveModal) {
     this.activeModal = activeModal;
+  }
+
+  ngOnDestroy() {
+    this.connection.close();
+    localStorage.removeItem("messages");
   }
 
   ngOnInit(): void {
@@ -104,8 +109,8 @@ export class ChatComponent implements OnInit {
   }
 
   closeConnection() {
-    this.activeModal.close();
     this.connection.close();
+    this.activeModal.close();
   }
 
   addMessage(message: string, sent: boolean) {
