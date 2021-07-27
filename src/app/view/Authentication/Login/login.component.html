@@ -3,11 +3,11 @@
     <div class="guest-form-card card">
 
       <div class="card-header text-center">
-        <h2>Login / Register Here</h2>
+        <h2>Login / Sign Up</h2>
       </div>
-        <button class="btn btn-block" #loginRef>
-                      Continue with Google<img class="social-btn-icon"  src="https://hrcdn.net/fcore/assets/google-colored-20b8216731.svg">
-        </button>
+        <!-- <button class="btn btn-block" #loginRef>
+            Continue with Google<img class="social-btn-icon"  src="https://hrcdn.net/fcore/assets/google-colored-20b8216731.svg">
+        </button> -->
          
       <div class="card-body">
         <form #loginForm="ngForm" (ngSubmit)="login()">
@@ -28,7 +28,7 @@
             <label class="ml-1" for="remember">Remember Me</label>
           </div>
 
-          <button class="btn btn-primary btn-block" [disabled]="loginForm.invalid">Login / Register </button>
+          <button class="btn btn-primary btn-block" [disabled]="loginForm.invalid">Login / Sign Up </button>
         </form>
       </div>
     </div>
