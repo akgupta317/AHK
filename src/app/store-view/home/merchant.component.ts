@@ -16,11 +16,12 @@ export class MerchantComponent implements OnInit {
   otherID: string = "";
   messages: any = {}
   connections: any = [];
-  // connectionsArray: any;
   unread: number;
   unreadChats: any = [];
   peerIDs: string[] = [];
   doReconnect: boolean = false;
+  users: any;
+  usernames: any = {};
 
   constructor(private router: Router) {
     this.unread = 0;
@@ -32,7 +33,6 @@ export class MerchantComponent implements OnInit {
       this.peerIDs = JSON.parse(localStorage.getItem("peerIDs"));
       this.doReconnect = true;
     }
-    console.log(this.peerIDs);
   }
 
   reconnect() {
@@ -58,6 +58,14 @@ export class MerchantComponent implements OnInit {
     // (<HTMLDivElement>document.getElementById(peerID.slice(0, 6))).style.backgroundColor = "#aabbcc";
     (<HTMLImageElement>document.getElementById(peerID.slice(1, 6))).style.display = "inline";
     this.unread += 1;
+  }
+
+  setUsers(users) {
+    this.users = users.map(obj => JSON.parse(obj["Context"]));
+    for (let i = 0; i < this.users.length; i++) {
+      this.usernames[this.users[i]["peerid"]] = this.users[i].username;
+    }
+    console.log(this.usernames);
   }
 
   setPeerId(peer) {
@@ -104,9 +112,11 @@ export class MerchantComponent implements OnInit {
       let index = this.connections.findIndex((c:Peer.DataConnection) => c.peer === conn.peer);
       this.connections.splice(index, 1);
       this.peerIDs.splice(index, 1);
+      delete this.usernames[conn.peer];
       localStorage.setItem("peerIDs", JSON.stringify(this.peerIDs));
       delete this.messages[conn.peer];
       localStorage.setItem("messages", JSON.stringify(this.messages));
+      this.readChat(conn.peer);
     });
 
   }
@@ -166,10 +176,10 @@ export class MerchantComponent implements OnInit {
     (<HTMLDivElement>document.getElementById('mainDiv')).style.marginRight = "0";
   }
 
-  ToggleChat(event: Event) {
+  ToggleChat(className) {
     let button: HTMLButtonElement = event.target as HTMLButtonElement;
-    let userName = button.id.replace('btn', '') + 'Chat';
-    let chatDiv = (<HTMLDivElement>document.getElementById(userName));
+    // let userName = button.id.replace('btn', '') + 'Chat';
+    let chatDiv = (<HTMLDivElement>document.getElementById(className));
     if (button.innerText == '+') {
       button.innerText = "-";
       chatDiv.style.display = "block";

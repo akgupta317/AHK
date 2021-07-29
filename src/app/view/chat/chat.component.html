@@ -6,7 +6,7 @@
         </button>
     </div>
     <div class="modal-body overflow-auto h-4 message-display">
-        <span *ngIf="!peerID; else messageDiv" class="connecting-text">Connecting... </span>
+        <span *ngIf="!peerID; else messageDiv" class="connecting-text">Connecting...</span>
         <ng-template #messageDiv>
             <div class="messages">
                 <div *ngFor="let message of messages" [class]="message.sent ? 'my-msg' : 'store-msg'">

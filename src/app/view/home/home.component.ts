@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { CookieService } from 'ngx-cookie-service';
 import { SocketioService } from 'src/app/shared/services/socketio.service';
 import { StoreService } from './home.service';
+import Peer from "peerjs"
 
 @Component({
   selector: 'app-home',
@@ -13,6 +14,7 @@ export class HomeComponent implements OnInit {
 
   cards: any[];
   store: any[];
+  peer: Peer;
 
   constructor(private _StoreService:StoreService,private socketService:SocketioService,
     private router: Router) { 
@@ -33,11 +35,23 @@ export class HomeComponent implements OnInit {
   }
 
   ngAfterViewInit(){
-    //console.log('after initialization');
-    var context=localStorage.getItem('Context');
-    //console.log('socketservice login called.');
-    this.socketService.login(context);  
-    this.UpdateStoreList();  
+    let option:Peer.PeerJSOption={config: {'iceServers': [
+      { urls: 'stun:stun.l.google.com:19302' },
+      { urls: 'stun:stun1.l.google.com:19302' },
+      { urls: 'stun:stun2.l.google.com:19302' },
+      { urls: 'stun:stun3.l.google.com:19302' },
+      { urls: 'stun:stun4.l.google.com:19302' }
+    ]
+  }}
+    this.peer = new Peer(option);
+    
+    let context = JSON.parse(localStorage.getItem('Context'));
+
+    setTimeout(() => {
+      context["peerid"] = this.peer.id;
+      this.socketService.login(JSON.stringify(context));
+      this.UpdateStoreList();
+    }, 3000);  
   }
 
   UpdateStoreList(){

@@ -9,35 +9,23 @@
     </div>
     <div>
         <div>
-            <app-meeting-scheduler (liveUserCountEvent)="GetLiveUserCount($event)" (peerIdEmit)="setPeerId($event)">
+            <app-meeting-scheduler (liveUserCountEvent)="GetLiveUserCount($event)" (peerIdEmit)="setPeerId($event)" (usersEmit)="setUsers($event)">
             </app-meeting-scheduler>
         </div>
     </div>
 
     <div id="sidebarRight" class="border">
         <div><button id="btnOpenChat" class="btn mr-20" (click)="CloseChat()">X</button></div>
-
         <div style="overflow-y: scroll;" *ngFor="let connection of connections" (click)="readChat(connection.peer)">
             <div class="card card-header mt-5">
                 <div [id]="connection.peer.slice(0, 6)">
                     <img class="float-left mr-1" [id]="connection.peer.slice(1,6)" width="30px" height="30px" 
                         src="https://image.flaticon.com/icons/png/512/628/628586.png" />
-                    <span class="float-left">{{connection.peer}}</span>
-                    <button class="float-right" id="btnUser123" (click)="ToggleChat($event)">-</button>
+                    <span class="float-left">{{ usernames[connection.peer] ? usernames[connection.peer] : connection.peer }}</span>
+                    <button class="float-right" id="btnUser123" (click)="ToggleChat(connection.peer.slice(3, 8))">-</button>
                 </div>
             </div>
-            <!--<div class="card card-body" style="overflow-wrap: normal;;">
-                <div class="chat-display">
-                    <p *ngFor="let message of messages[connection.peer]">
-                        {{message.sent ? "Me" : "Store"}}: {{message.text}}</p>
-                </div>
-                <div>
-                    <input type="text" [id]="connection.peer" placeholder="Message">
-                    <button (click)="sendMessage(connection.peer)">Send</button>
-                    <button (click)="closeConnection(connection.peer)">Close</button>
-                </div>
-            </div-->
-            <div class="card card-body">
+            <div class="card card-body" [id]="connection.peer.slice(3, 8)">
                 <div class="messages">
                     <div *ngFor="let message of messages[connection.peer]" [class]="message.sent ? 'my-msg' : 'store-msg'">
                     {{message.text}}</div>

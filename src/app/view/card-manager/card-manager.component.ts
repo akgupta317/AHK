@@ -10,6 +10,7 @@ import { CardManagerFilterPipe } from './card-manager-filter.pipe';
 export class CardMaagerComponent implements OnInit{
 
   @Input() cardsModel:any;
+  @Input() peer;
   searchedText:any;
 
 constructor(private _cardManagerFilterPipe:CardManagerFilterPipe) {

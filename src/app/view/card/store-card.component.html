@@ -1,12 +1,19 @@
-<div class="card mb-4 shadow-sm">
-
-  <img class="bd-placeholder-img card-img-top p-2" *ngIf="this.card.PeerId" style="width: 20%;" src="../../../assets/img/live.jpg" />
+<div class="card shadow-sm m-1 store-card">
   
   <div class="card-body">
-    <p class="card-text" >
-      <a (click)="ItemView()" style="cursor: pointer;"><strong>{{this.card.storename + " - " + this.card.location}}</strong></a>
-    </p>
-
+    <div class="card-text" class="d-flex align-items-center justify-content-between mb-1" style="height: 15px">
+      <a (click)="ItemView()" style="font-size: 16px"><strong>{{this.card.storename}} - {{this.card.location}}</strong></a>
+      <img class="bd-placeholder-img p-2" *ngIf="this.card.PeerId" width="40px" src="https://upload.wikimedia.org/wikipedia/commons/4/41/Red_circle.gif" />
+      <!--img class="bd-placeholder-img card-img-top p-2" *ngIf="this.card.PeerId" style="width: 20%;" src="../../../assets/img/live.jpg" /-->
+    </div>
+    <div>
+      <div class="card-text row justify-space-evenly mx-auto d-inline-block">
+        <img *ngFor="let item of [].constructor(filledStars); let i = index" width="12px" src="https://image.flaticon.com/icons/png/512/1828/1828884.png"/>
+        <img *ngFor="let item of [].constructor(unfilledStars); let i = index" width="12px" src="https://image.flaticon.com/icons/png/512/1828/1828970.png"/>
+      </div>
+      <span class="reviews"> ({{numReviews}}) </span>
+    </div>
+    <hr />
     <p class="card-text">Open At : {{this.card.opens}}</p>
     <p class="card-text">Close At :{{this.card.closes}}</p>
     <div class="d-flex justify-content-between align-items-center">
@@ -14,15 +21,19 @@
         <!-- <button mat-icon-button class="example-icon favorite-icon" aria-label="Example icon-button with heart icon">
           <mat-icon>favorite</mat-icon>
         </button> -->
-        <button mat-icon-button class="example-icon favorite-icon" aria-label="Example icon-button with heart icon" (click)="OpenVideoPopup(this.card)">
+        <button mat-icon-button class="example-icon favorite-icon m-1 store-actions" aria-label="Example icon-button with heart icon" (click)="OpenVideoPopup(this.card)">
           <mat-icon>video_call</mat-icon> 
         </button>
-        <button mat-icon-button class="example-icon favorite-icon" aria-label="Example icon-button with heart icon" (click)="OpenchatPopup()">
-          <mat-icon>chat</mat-icon>  
-        </button><button mat-icon-button class="example-icon favorite-icon" aria-label="Example icon-button with heart icon" (click)="BookMeetingWithStore(this.card.storeid)">
-          <mat-icon>calendar_today</mat-icon>  
+        <button mat-icon-button class="example-icon favorite-icon m-1 store-actions" aria-label="Example icon-button with heart icon" (click)="OpenchatPopup()">
+          <mat-icon class="smaller">chat</mat-icon>  
+        </button>
+        <button mat-icon-button class="example-icon favorite-icon m-1 store-actions" aria-label="Example icon-button with heart icon" (click)="BookMeetingWithStore(this.card.storeid)">
+          <mat-icon class="smaller">calendar_today</mat-icon>  
         </button>
       </mat-card-actions>
+        <button mat-icon-button class="example-icon favorite-icon m-1 store-actions" aria-label="Example icon-button with heart icon">
+            <img src="https://image.flaticon.com/icons/png/512/4291/4291101.png" class="pickup" width="24px"/>  
+        </button>
     </div>
   </div>
 </div>

@@ -23,6 +23,7 @@ export class MeetingSchedulerComponent implements OnInit, AfterViewInit {
   constraints: any = { video: true, audio: false };
   @Output() liveUserCountEvent = new EventEmitter<any>();
   @Output() peerIdEmit = new EventEmitter<Peer>();
+  @Output() usersEmit = new EventEmitter();
   private socketService = new SocketioService;
 
   ngOnInit() {
@@ -207,6 +208,7 @@ export class MeetingSchedulerComponent implements OnInit, AfterViewInit {
   UpdateUserList() {
     this.socketService.GetLiveUsers().subscribe((users: any) => {
       console.log('users.length' + users.length);
+      this.usersEmit.emit(users);
       this.liveUserCountEvent.emit(users.length);
       //console.log('component Updated Users: ');
       //console.log(users);

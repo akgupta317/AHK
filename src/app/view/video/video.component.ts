@@ -1,4 +1,4 @@
-import { Component, OnInit, AfterViewInit } from '@angular/core';
+import { Component, OnInit, AfterViewInit, Input } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import Peer from 'peerjs';
 import { SocketioService } from 'src/app/shared/services/socketio.service';
@@ -9,8 +9,9 @@ import { SocketioService } from 'src/app/shared/services/socketio.service';
   selector: 'app-video',
   templateUrl: './video.component.html'
 })
-export class VideoComponent implements OnInit {
-  peer:any;
+export class VideoComponent implements OnInit, AfterViewInit {
+  
+  @Input() peer:any;
   myPeerID:any; 
   call: Peer.MediaConnection;
   constraints:any = {video: true, audio: false};
@@ -26,16 +27,21 @@ export class VideoComponent implements OnInit {
   ngAfterViewInit(){
 
   //  this.peer = new Peer();
+  /*
    var  option:Peer.PeerJSOption={config: {'iceServers': [
-    { urls: 'stun:stun.l.google.com:19302' },
-    { urls: 'stun:stun1.l.google.com:19302' },
-    { urls: 'stun:stun2.l.google.com:19302' },
-    { urls: 'stun:stun3.l.google.com:19302' },
-    { urls: 'stun:stun4.l.google.com:19302' }
-  ]
-}}
+      { urls: 'stun:stun.l.google.com:19302' },
+      { urls: 'stun:stun1.l.google.com:19302' },
+      { urls: 'stun:stun2.l.google.com:19302' },
+      { urls: 'stun:stun3.l.google.com:19302' },
+      { urls: 'stun:stun4.l.google.com:19302' }
+    ]
+  }}
   this.peer = new Peer(option);
-    setTimeout(() => {
+  */
+
+  console.log(this.peer.id);
+
+    /*setTimeout(() => {
       this.myPeerID=this.peer.id;//taking a while to fetch from the internet
       //this.socketService.login(this.myPeerID);
     }, 1000);
@@ -43,7 +49,7 @@ export class VideoComponent implements OnInit {
       connection.on('data',function(data:any){
         // console.log(data);        
       })
-    });
+    });*/
 
     var n =<any>navigator;
     n.getUserMedia = n.getUserMedia || n.webkitGetUserMedia || n.mozGetUserMedia;
@@ -64,7 +70,7 @@ export class VideoComponent implements OnInit {
   //function to make video calls
   CallPerson() {    
 
-    let callReceived: boolean = false;
+    // let callReceived: boolean = false;
     var peer = this.peer;
     var localStream;
     var n =<any>navigator;
@@ -75,15 +81,15 @@ export class VideoComponent implements OnInit {
       n.getUserMedia(constraints, (stream:MediaStream) => {
         var call = peer.call(otherID, stream);
         this.call = call;
-        setTimeout(() => {
-          console.log("Call", callReceived);
-          if (!callReceived) {
-            alert("Call declined.")
-          }
-        }, 5000);
+        // setTimeout(() => {
+        //   console.log("Call", callReceived);
+        //   if (!callReceived) {
+        //     alert("Call declined.")
+        //   }
+        // }, 5000);
         (<HTMLVideoElement>document.getElementById('localVideo')).srcObject=stream;
         call.on('stream', function(remoteStream:MediaStream) {
-          callReceived = true;
+          // callReceived = true;
           (<HTMLVideoElement>document.getElementById('remoteVideo')).srcObject = remoteStream;
         });
 
