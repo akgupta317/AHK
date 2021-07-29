@@ -1,6 +1,6 @@
-<div class="row" style="display: flex;">
-    <div *ngFor="let card of cardsModel | CardManagerFilter:searchedText">
-        <app-card [card]="card" ></app-card>
+<div class="row d-flex">
+    <div *ngFor="let card of cardsModel | CardManagerFilter:searchedText" class="w-25">
+        <app-card [peer]="peer" [card]="card" ></app-card>
     </div>
 </div>
 <input type="hidden" [(ngModel)]="searchedText" />

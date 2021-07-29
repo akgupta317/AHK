@@ -37,7 +37,7 @@ export class SocketioService {
  GetLiveStores(){
   return Observable.create((observer:any) => {
     // console.log('storeListChanged In service');
-  this.socket.on('storeListChanged', (message:any) => {
+    this.socket.on('storeListChanged', (message:any) => {
     //console.log('storeListChanged below data received');
     //console.log(message);
       observer.next(message);

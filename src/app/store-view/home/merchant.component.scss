@@ -1,5 +1,5 @@
-$my-msg-color: rgb(159, 205, 223);
-$store-msg-color: rgb(178, 238, 230);
+$my-msg-color: #c2e8f7;
+$store-msg-color: #ccf1ec;
 
 mat-grid-tile {
   background: transparent;
@@ -48,7 +48,7 @@ mat-grid-tile {
     align-self: flex-end;
     border: 1px solid $my-msg-color;
     background-color: $my-msg-color;
-    border-radius: 20px;
+    border-radius: 20px 20px 0px 20px;
     width: 200px;
     margin: 5px 0;
     padding: 1em;
@@ -57,7 +57,7 @@ mat-grid-tile {
     align-self: flex-start;
     margin: 5px 0;
     width: 200px;
-    border-radius: 20px;
+    border-radius: 0px 20px 20px 20px;
     border: 1px solid $store-msg-color;
     background-color: $store-msg-color;
     padding: 1em;

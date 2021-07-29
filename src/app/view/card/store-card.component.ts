@@ -5,7 +5,7 @@ import { VideoComponent } from '../video/video.component';
 import { Router } from '@angular/router';
 import { BookMeetingComponent } from '../book-meeting/book-meeting.component';
 import { ViewEncapsulation } from '@angular/core';
-
+import Peer from "peerjs";
 
 @Component({
   selector: 'app-card',
@@ -15,6 +15,11 @@ import { ViewEncapsulation } from '@angular/core';
 })
 export class CardComponent {
   @Input() card:any;
+  @Input() peer: Peer;
+  filledStars: number =  Math.floor(Math.random() * 5) + 1;
+  unfilledStars: number = 5 - this.filledStars;
+  numReviews: number = Math.floor(Math.random() * 4000) + 1000;
+
   constructor(public dialog: NgbModal,private router: Router){
 
   }
@@ -22,11 +27,13 @@ export class CardComponent {
   OpenchatPopup() {
     const modalRef = this.dialog.open(ChatComponent, { size: 'md', backdrop: 'static' });
     (<ChatComponent>modalRef.componentInstance).card = this.card;
+    (<ChatComponent>modalRef.componentInstance).peer = this.peer;
   }
   
   OpenVideoPopup(store:any){
     const modalRef=  this.dialog.open(VideoComponent,{ size: 'lg',windowClass: 'modal-video-xl'});
     modalRef.componentInstance.model.store = store;
+    (<VideoComponent>modalRef.componentInstance).peer = this.peer;
 } 
 
 BookMeetingWithStore(storeId){

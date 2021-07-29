@@ -2,19 +2,25 @@ import { Component, OnInit, Input, OnDestroy } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import Peer from "peerjs";
 
+interface Message {
+  sent: boolean,
+  text: string
+}
+
 @Component({
   selector: 'app-chat',
   templateUrl: './chat.component.html',
   styleUrls: ['./chat.component.scss']
 })
+
 export class ChatComponent implements OnInit, OnDestroy {
 
   @Input() card: any;
 
-  peer: Peer;
-  myID: string;
+  @Input() peer: Peer;
+  // myID: string;
   peerID: string = "";
-  messages: any = [];
+  messages: Message[] = [];
   connection: Peer.DataConnection;
   activeModal: NgbActiveModal;
 
@@ -28,7 +34,6 @@ export class ChatComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    // console.log(this.card);
 
     setTimeout(() => {
       console.log(this.card["PeerId"]);
@@ -43,18 +48,17 @@ export class ChatComponent implements OnInit, OnDestroy {
       }
     }, 2000);
 
+    /*
     this.peer = new Peer();
 
     this.peer.on("open", (id: string) => {
       this.myID = id;
     });
+    */
 
-    // Don't think this event ever takes place since the user is 
-    //    always the one to initiate the connection
     this.peer.on("connection", (conn: Peer.DataConnection) => {
 
       if (localStorage.getItem("messages") != null) {
-        console.log("bruh")
         this.messages = JSON.parse(localStorage.getItem("messages"));
       }
 
@@ -77,12 +81,10 @@ export class ChatComponent implements OnInit, OnDestroy {
   ready() {
 
     this.connection.on("data", (data: string) => {
-      console.log("Received: ", data);
       this.addMessage(data, false)
     });
 
     this.connection.on("close", () => {
-      console.log("Connection closed");
       this.messages = [];
     });
 
@@ -91,6 +93,7 @@ export class ChatComponent implements OnInit, OnDestroy {
   connect() {
 
     console.log("Connecting to", this.peerID);
+    console.log(this.peer);
 
     if (this.connection !== undefined && this.connection.peer === this.peerID) {
       console.log("Already connected to user");
@@ -106,11 +109,6 @@ export class ChatComponent implements OnInit, OnDestroy {
     this.connection.send(message);
     this.addMessage(message, true);
     (<HTMLInputElement>document.getElementById("message-input")).value="";
-  }
-
-  closeConnection() {
-    this.connection.close();
-    this.activeModal.close();
   }
 
   addMessage(message: string, sent: boolean) {
