@@ -1,10 +1,7 @@
-<div fxLayout="row" class="container" style="padding-top:3%;max-width: 100%;">
-   <div fxFlex="15">
-      <!-- <app-card-filter></app-card-filter> -->
-   </div>
+<div class="container">
    <div fxFlex="90" class="container">
-      <div class="row" style="display: flex;">
-         <div *ngFor="let card of Itemcards">
+      <div class="row justify-content-center">
+         <div *ngFor="let card of Itemcards" class="w-25 p-2" style="min-width: 270px; height: 550px">
             <app-item-card [card]="card"></app-item-card>
          </div>
       </div>

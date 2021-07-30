@@ -1,24 +1,25 @@
-<div style="float: right;">
-    <button id="btnOpenChat" class="btn mr-20" (click)="CloseWindow()">X</button>
-</div>
-<div>
-    <div style="margin: 20px; border: 3px;">
-        <p>Before you call, please make sure:</p>
-        <div style="margin: 10px;">
-            <li>You are not any other video call.</li>
-            <li>If your device has a shutter, make sure to open it.</li>
-            <li>Ensure enough light from where you are calling.</li>
+<div class="video-popup">
+    <div style="float: right;">
+        <button id="btnOpenChat" class="btn mr-20 half-rounded-button" (click)="CloseWindow()">X</button>
+    </div>
+    <div>
+        <div style="margin: 20px; border: 3px;">
+            <p>Before you call, please make sure:</p>
+            <div style="margin: 10px;">
+                <li>You are not any other video call.</li>
+                <li>If your device has a shutter, make sure to open it.</li>
+                <li>Ensure enough light from where you are calling.</li>
+            </div>
+        </div>
+        <div class="row block">
+            <video #localVideo width="160" height="120" id="localVideo" autoplay muted></video>
+            <video #remoteVideo id="remoteVideo" autoplay></video>
+        </div>
+        <div style="text-align: center;">
+            <button type="button" style="width: 100px" class="btn half-rounded-button m-1" id="btnCall" (click)="CallPerson()">Call</button>
+            <button type="button" style="width: 100px" class="btn half-rounded-button m-1" id="btnMute" (click)="Mute()">Mute</button>
+            <button type="button" style="width: 100px" class="btn half-rounded-button m-1" id="btnPause" (click)="PauseVideo()">Pause</button>
+            <button type="button" style="width: 100px" class="btn half-rounded-button m-1" id="btnHangup" (click)="Hangup()">Hangup</button>
         </div>
     </div>
-    <div class="row block">
-        <video #localVideo width="160" height="120" id="localVideo" autoplay muted></video>
-        <video #remoteVideo id="remoteVideo" autoplay></video>
-    </div>
-    <div style="text-align: center;">
-        <button type="button" class="btn" id="btnCall" (click)="CallPerson()">Call</button>
-        <button type="button" class="btn" id="btnMute" (click)="Mute()">Mute</button>
-        <button type="button" class="btn" id="btnPause" (click)="PauseVideo()">Pause</button>
-        <button type="button" class="btn" id="btnHangup" (click)="Hangup()">Hangup</button>
-    </div>
-    
 </div> 

@@ -6,3 +6,12 @@
 .timepicker-backdrop-overlay {
     z-index: 10000000 !important;
 }
+
+.modal-content {
+    border-radius: 0 15px 0 15px;
+    border: 8px solid rgb(233, 233, 233)
+}
+
+.half-rounded-button {
+    border-radius: 0 15px 0 15px;
+}
