@@ -25,6 +25,7 @@ export class HomeComponent implements OnInit {
     this.gotoHome();
     this._StoreService.GetStoreData().subscribe(res=>{
       this.cards=res;
+      console.log(res);
     });
     if (this._StoreService.subsVar==undefined) {    
       this._StoreService.subsVar = this._StoreService.    

@@ -28,10 +28,11 @@ export class CardComponent {
     const modalRef = this.dialog.open(ChatComponent, { size: 'md', backdrop: 'static' });
     (<ChatComponent>modalRef.componentInstance).card = this.card;
     (<ChatComponent>modalRef.componentInstance).peer = this.peer;
+    console.log(this.card);
   }
   
   OpenVideoPopup(store:any){
-    const modalRef=  this.dialog.open(VideoComponent,{ size: 'lg',windowClass: 'modal-video-xl'});
+    const modalRef=  this.dialog.open(VideoComponent,{ size: 'lg',windowClass: 'modal-video-xl' });
     modalRef.componentInstance.model.store = store;
     (<VideoComponent>modalRef.componentInstance).peer = this.peer;
 } 
