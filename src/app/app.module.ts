@@ -47,6 +47,8 @@ import { AboutUsComponent } from './about-us/about-us.component';
 import { ContactUsComponent } from './contact-us/contact-us.component';
 import { HeaderService } from './view/header/header.service';
 import { BlogsComponent } from './blogs/blogs.component';
+import { HTTP_INTERCEPTORS } from '@angular/common/http';
+import { AuthInterceptor } from './shared/services/http-interceptor.service';
 
 
 
@@ -105,7 +107,11 @@ FullCalendarModule.registerPlugins([
   ],
   providers: [MatDialog,{provide: MAT_DIALOG_DEFAULT_OPTIONS, useValue: {hasBackdrop: false}},MeetingSchedulerService,LoginService,
     CookieService,StoreService,ItemService,BookMeetingService,UserContextService,
-    CardManagerFilterPipe,HeaderService],
+    CardManagerFilterPipe,HeaderService,{
+      provide: HTTP_INTERCEPTORS, 
+      useClass: AuthInterceptor, 
+      multi: true
+    }],
   entryComponents:[ChatComponent],
   bootstrap: [AppComponent],
   exports: [],
