@@ -5,7 +5,7 @@
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav">
+        <ul class="navbar-nav mr-auto">
           <li class="nav-item ">
             <a class="nav-link" href="#" (click)="gotoHome()" *ngIf=this.isHomeVisible>Home</a>
           </li>
@@ -22,11 +22,20 @@
             <a class="nav-link" href="#" [routerLink]="'/login'" *ngIf="!this.isLoginButtonVisible">Login</a>
           </li>
         </ul>
-      </div>
-      <div style="float: right;" class="form-inline">
-        <input id="searchedText"  placeholder="Search"  name="searchedText"  (keydown.enter)="GetSearchResult()"   [(ngModel)]="searchedText">
-        <button mat-button style="background-color: transparent;outline: none;" *ngIf="this.isLoginButtonVisible">{{ProfileName}}</button>
-        <button mat-button style="background-color: transparent;outline: none;" (click)="logout()" *ngIf="this.isLoginButtonVisible" >Logout</button>
+        <form class="form-inline row mr-2">
+          <input id="searchedText" class="form-control mr-2" name="searchedText"  (keydown.enter)="GetSearchResult()"   [(ngModel)]="searchedText">
+          <button class="btn btn-outline-success my-2 my-sm-0" type="submit">Search</button>
+          <!--button mat-button style="background-color: transparent;outline: none;" *ngIf="this.isLoginButtonVisible">{{ProfileName}}</button>
+          <button mat-button style="background-color: transparent;outline: none;" (click)="logout()" *ngIf="this.isLoginButtonVisible" >Logout</button-->
+          </form>
+        <ul class="navbar-nav navbar-right">
+          <li class="nav-item">
+            <a class="nav-link" *ngIf="this.isLoginButtonVisible">{{ProfileName}}</a>
+          </li> 
+          <li class="nav-item">
+            <a class="nav-link" (click)="logout()" *ngIf="this.isLoginButtonVisible">Logout</a>
+          </li>
+        </ul>
       </div>
     </nav>
 </div>

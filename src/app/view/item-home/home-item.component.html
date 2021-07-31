@@ -1,7 +1,7 @@
 <div class="container">
-   <div fxFlex="90" class="container">
+   <div class="container">
       <div class="row justify-content-center">
-         <div *ngFor="let card of Itemcards" class="w-25 p-2" style="min-width: 270px; height: 550px">
+         <div *ngFor="let card of Itemcards" class="p-2 item-cards">
             <app-item-card [card]="card"></app-item-card>
          </div>
       </div>

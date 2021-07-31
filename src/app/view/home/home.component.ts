@@ -25,7 +25,6 @@ export class HomeComponent implements OnInit {
     this.gotoHome();
     this._StoreService.GetStoreData().subscribe(res=>{
       this.cards=res;
-      console.log(res);
     });
     if (this._StoreService.subsVar==undefined) {    
       this._StoreService.subsVar = this._StoreService.    
@@ -36,6 +35,8 @@ export class HomeComponent implements OnInit {
   }
 
   ngAfterViewInit(){
+    this.UpdateStoreList();
+
     let option:Peer.PeerJSOption={config: {'iceServers': [
       { urls: 'stun:stun.l.google.com:19302' },
       { urls: 'stun:stun1.l.google.com:19302' },
@@ -49,13 +50,14 @@ export class HomeComponent implements OnInit {
     let context = JSON.parse(localStorage.getItem('Context'));
 
     setTimeout(() => {
-      context["peerid"] = this.peer.id;
-      this.socketService.login(JSON.stringify(context));
-      this.UpdateStoreList();
+      if (context) {
+        context["peerid"] = this.peer.id;
+        this.socketService.login(JSON.stringify(context));
+      }
     }, 3000);  
   }
 
-  UpdateStoreList(){
+  UpdateStoreList() {
     this.socketService.GetLiveStores().subscribe((stores:any) =>{
         let connectionList=[];
         stores.forEach(element => {

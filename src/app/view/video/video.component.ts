@@ -7,12 +7,15 @@ import { SocketioService } from 'src/app/shared/services/socketio.service';
 
 @Component({
   selector: 'app-video',
-  templateUrl: './video.component.html'
+  templateUrl: './video.component.html',
+  styleUrls: ['./video.component.scss']
 })
 export class VideoComponent implements OnInit, AfterViewInit {
   
-  @Input() peer:any;
-  myPeerID:any; 
+  @Input() peer:Peer;
+  myPeerID:string; 
+  showInfo: boolean;
+  showSelfVideo: boolean;
   call: Peer.MediaConnection;
   constraints:any = {video: true, audio: false};
   model: any = {}
@@ -21,7 +24,7 @@ export class VideoComponent implements OnInit, AfterViewInit {
   constructor(private activeModal:NgbActiveModal) { }
 
   ngOnInit() {    
-    
+    this.showInfo = true;
   }
 
   ngAfterViewInit(){
@@ -57,6 +60,7 @@ export class VideoComponent implements OnInit, AfterViewInit {
     this.peer.on('call', function(call:any) {
       n.getUserMedia(constraints, function(stream:any) {
         call.answer(stream); 
+        (<HTMLVideoElement>document.getElementById('localVideo')).classList.toggle("video-border");
         (<HTMLVideoElement>document.getElementById('localVideo')).srcObject=stream;
         call.on('stream', function(remoteStream:any) {
           (<HTMLVideoElement>document.getElementById('remoteVideo')).srcObject=remoteStream;
@@ -69,6 +73,7 @@ export class VideoComponent implements OnInit, AfterViewInit {
 
   //function to make video calls
   CallPerson() {    
+    this.showInfo = false;
 
     // let callReceived: boolean = false;
     var peer = this.peer;
@@ -87,6 +92,7 @@ export class VideoComponent implements OnInit, AfterViewInit {
         //     alert("Call declined.")
         //   }
         // }, 5000);
+        (<HTMLVideoElement>document.getElementById('localVideo')).classList.toggle("video-border");
         (<HTMLVideoElement>document.getElementById('localVideo')).srcObject=stream;
         call.on('stream', function(remoteStream:MediaStream) {
           // callReceived = true;
@@ -127,8 +133,11 @@ export class VideoComponent implements OnInit, AfterViewInit {
 
   //hangup the call
   Hangup(){
+    this.showInfo = true;
+    let localVideo = (<HTMLVideoElement>document.getElementById('localVideo'));
+    localVideo.classList.remove("video-border");
+    console.log(localVideo);
     let remoteVideo = <HTMLVideoElement>document.getElementById('remoteVideo');
-    let localVideo = <HTMLVideoElement>document.getElementById('localVideo');
     (<MediaStream>localVideo.srcObject).getTracks().forEach(track=>track.stop());
     (<MediaStream>remoteVideo.srcObject).getTracks().forEach(track=>track.stop());
     remoteVideo.srcObject=null;localVideo.srcObject=null

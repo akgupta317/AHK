@@ -5,6 +5,7 @@ import { ItemService } from './item-home.service';
 @Component({
   selector: 'app-home-item',
   templateUrl: './home-item.component.html',
+  styleUrls: ['./home-item.component.scss']
 })
 export class ItemHomeComponent implements OnInit {
   Itemcards: any[];
