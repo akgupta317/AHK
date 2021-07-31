@@ -4,8 +4,8 @@
 
 export const environment = {
   production: false,
-  // SOCKET_ENDPOINT:"https://socket.availablehaikya.in/",
-  SOCKET_ENDPOINT:"http://localhost:5000/",
+  SOCKET_ENDPOINT:"https://socket.availablehaikya.in/",
+  // SOCKET_ENDPOINT:"http://localhost:5000/",
   // HOST_ENDPOINT:"http://localhost:50001/"
   HOST_ENDPOINT: "https://api.availablehaikya.in/"
 };

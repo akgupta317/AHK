@@ -3,8 +3,8 @@
   <div class="card-body">
     <div class="card-text" class="d-flex align-items-center justify-content-between mb-1" style="height: 15px">
       <a (click)="ItemView()" class="store-link" style="font-size: 16px"><strong>{{this.card.storename}} - {{this.card.location}}</strong></a>
-      <img class="bd-placeholder-img p-2" *ngIf="this.card.PeerId" width="40px" src="https://upload.wikimedia.org/wikipedia/commons/4/41/Red_circle.gif" />
-      <!--img class="bd-placeholder-img card-img-top p-2" *ngIf="this.card.PeerId" style="width: 20%;" src="../../../assets/img/live.jpg" /-->
+      <img class="bd-placeholder-img p-2" *ngIf="this.card.PeerId" width="40px" src="assets/img/live.gif" />
+      <!-- gif link: https://upload.wikimedia.org/wikipedia/commons/4/41/Red_circle.gif -->
     </div>
     <div>
       <div class="card-text row justify-space-evenly mx-auto d-inline-block">
@@ -32,7 +32,7 @@
         </button>
       </mat-card-actions>
         <button mat-icon-button class="example-icon favorite-icon m-1 widget-actions" aria-label="Example icon-button with heart icon">
-            <img src="https://image.flaticon.com/icons/png/512/4291/4291101.png" class="pickup" width="24px"/>  
+          <mat-icon class="smaller">location_on</mat-icon>  
         </button>
     </div>
   </div>

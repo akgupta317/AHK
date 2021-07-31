@@ -1,0 +1,15 @@
+$passive-color: #06c3fd;
+
+#localVideo {
+    position: absolute;
+    z-index: 999;
+}
+
+.video-border {
+    border-radius: 0 15px 0 15px;
+    border: 5px solid $passive-color;
+}
+
+.video-container {
+    min-height: 50vh;
+}

@@ -1,6 +1,6 @@
 <div class="row justify-content-center">
-    <div *ngFor="let card of cardsModel | CardManagerFilter:searchedText" class="w-25" style="min-width: 250px">
+    <div *ngFor="let card of cardsModel | CardManagerFilter:searchedText" class="store-card">
         <app-card [peer]="peer" [card]="card" ></app-card>
     </div>
 </div>
-<input type="hidden" style="display: none;" [(ngModel)]="searchedText" />
+<!--input type="hidden" [(ngModel)]="searchedText" /-->
