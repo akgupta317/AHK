@@ -1,16 +1,19 @@
 <!-- <full-calendar [options]="calendarOptions"></full-calendar> -->
 
 <div class="container-fluid border" style="height: 28em;" >
-    <div class="row " style="height:92%">
-        <div class="actions" *ngIf="incomingCall">
-            <button (click)="pickUpCall()">Pick Up</button>
-            <button (click)="hangUpIncomingCall()">Hang Up</button>
+    <div class="row justify-content-center" style="height:92%">
+        <div class="actions p-5 flex-column" ngIf="incomingCall">
+            <h1 class="text-center">Incoming Call</h1>
+            <div class="buttons">
+                <button class="btn btn-success" (click)="pickUpCall()">Pick Up</button>
+                <button class="btn btn-danger" (click)="hangUpIncomingCall()">Hang Up</button>
+            </div>
         </div>
         <div class="mw-25 mh-25">
-            <video #localVideo id="localVideo" autoplay muted></video>
+            <video #localVideo id="localVideo" autoplay playsinline muted></video>
         </div>
         <div class="mw-100 mh-100">
-            <video #remoteVideo id="remoteVideo" autoplay></video>
+            <video #remoteVideo id="remoteVideo" autoplay playsinline></video>
         </div>
     </div> 
     <div style="height: 8%;" class="row align-baseline justify-content-center ">
@@ -18,5 +21,6 @@
         <button id="btnMute" (click)="Mute()" class="ml-3 btn btn-primary">Mute</button>
         <button id="btnPause" (click)="PauseVideo()" class="ml-3 btn btn-primary">Pause</button>
         <button id="btnHangup" (click)="Hangup()" class="ml-3 btn btn-primary">Hangup</button>
+        <button id="switchBtn" (click)="switchCamera()" class="ml-3 btn btn-primary">Switch Camera</button>
     </div>
 </div>

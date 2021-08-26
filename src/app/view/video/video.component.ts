@@ -17,14 +17,23 @@ export class VideoComponent implements OnInit, AfterViewInit {
   showInfo: boolean;
   showSelfVideo: boolean;
   call: Peer.MediaConnection;
-  constraints:any = {video: true, audio: false};
+  shouldFaceFront: boolean = true;
+  constraints:MediaStreamConstraints = {
+    video: {
+      facingMode: "user",
+    }, 
+    audio: false
+  };
   model: any = {}
+  n = <any>navigator;
   
   private socketService = new SocketioService
   constructor(private activeModal:NgbActiveModal) { }
 
   ngOnInit() {    
     this.showInfo = true;
+    this.n.getUserMedia = this.n.getUserMedia || this.n.webkitGetUserMedia || this.n.mozGetUserMedia;
+
   }
 
   ngAfterViewInit(){
@@ -78,36 +87,50 @@ export class VideoComponent implements OnInit, AfterViewInit {
     // let callReceived: boolean = false;
     var peer = this.peer;
     var localStream;
-    var n =<any>navigator;
     //var otherID = (<HTMLInputElement>document.getElementById('otherID')).value;
     var otherID =  this.model["store"]["PeerId"];
-    var constraints = this.constraints;
-    n.getUserMedia = n.getUserMedia || n.webkitGetUserMedia || n.mozGetUserMedia;
-      n.getUserMedia(constraints, (stream:MediaStream) => {
-        var call = peer.call(otherID, stream);
-        this.call = call;
-        // setTimeout(() => {
-        //   console.log("Call", callReceived);
-        //   if (!callReceived) {
-        //     alert("Call declined.")
-        //   }
-        // }, 5000);
-        (<HTMLVideoElement>document.getElementById('localVideo')).classList.toggle("video-border");
-        (<HTMLVideoElement>document.getElementById('localVideo')).srcObject=stream;
-        call.on('stream', function(remoteStream:MediaStream) {
-          // callReceived = true;
-          (<HTMLVideoElement>document.getElementById('remoteVideo')).srcObject = remoteStream;
-        });
-
-        call.on("close", () => {
-          this.Hangup();
-          console.log("Closed call")
-        });
-
-      }, function(err:any) {
-        console.log('Failed to get local stream' ,err);
+    this.n.getUserMedia(this.constraints, (stream:MediaStream) => {
+      var call = peer.call(otherID, stream);
+      this.call = call;
+      // setTimeout(() => {
+      //   console.log("Call", callReceived);
+      //   if (!callReceived) {
+      //     alert("Call declined.")
+      //   }
+      // }, 5000);
+      (<HTMLVideoElement>document.getElementById('localVideo')).classList.toggle("video-border");
+      (<HTMLVideoElement>document.getElementById('localVideo')).srcObject=stream;
+      call.on('stream', function(remoteStream:MediaStream) {
+        // callReceived = true;
+        (<HTMLVideoElement>document.getElementById('remoteVideo')).srcObject = remoteStream;
       });
+
+      call.on("close", () => {
+        this.Hangup();
+        console.log("Closed call")
+      });
+
+    }, function(err:any) {
+      console.log('Failed to get local stream' ,err);
+    });
   }
+
+  getLocalVideo() {
+    this.constraints.video = {
+      facingMode: this.shouldFaceFront ? "user" : "environment"
+    }
+    this.n.getUserMedia(this.constraints, (stream:MediaStream) => {
+      (<HTMLVideoElement>document.getElementById('localVideo')).srcObject=stream;
+    }, function(err:any) {
+      console.log('Failed to get local stream' ,err);
+    });
+  }
+
+  switchCamera() {
+    this.shouldFaceFront = !this.shouldFaceFront;
+    this.getLocalVideo();
+  }
+
   //mute local microphone
   Mute(){
 
