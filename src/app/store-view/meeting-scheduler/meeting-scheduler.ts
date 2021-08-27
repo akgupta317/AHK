@@ -13,20 +13,29 @@ import { hasUncaughtExceptionCaptureCallback } from 'process';
 export class MeetingSchedulerComponent implements OnInit, AfterViewInit {
   
   incomingCall: boolean;
-  peer: any;
-  myPeerID: any;
+  peer: Peer;
+  myPeerID: string;
   model: any = {}
   call: any;
   incomingAudio: Howl;
   inCall: boolean;
-
-  constraints: any = { video: true, audio: false };
+  shouldFaceFront: boolean = true;
+  constraints: MediaStreamConstraints = { 
+    video: {
+      facingMode: "user"
+    }, 
+    audio: true 
+  };
+  n = <any>navigator;
+  
   @Output() liveUserCountEvent = new EventEmitter<any>();
   @Output() peerIdEmit = new EventEmitter<Peer>();
   @Output() usersEmit = new EventEmitter();
   private socketService = new SocketioService;
 
   ngOnInit() {
+    this.n.getUserMedia = this.n.getUserMedia || this.n.webkitGetUserMedia || this.n.mozGetUserMedia;
+
     this.inCall = false;
     this.UpdateUserList();
     this.incomingCall = false;
@@ -88,11 +97,6 @@ export class MeetingSchedulerComponent implements OnInit, AfterViewInit {
 
     }, 3000);
 
-    var n = <any>navigator;
-
-    // n.getUserMedia = n.getUserMedia || n.webkitGetUserMedia || n.mozGetUserMedia;
-    // let constraints = this.constraints;
-
     this.peer.on('call', (call: Peer.MediaConnection) => {
 
       if (this.inCall) {
@@ -127,9 +131,9 @@ export class MeetingSchedulerComponent implements OnInit, AfterViewInit {
     this.incomingCall = false;
     this.incomingAudio.stop();
 
-    let n = <any>navigator;
-    n.getUserMedia = n.getUserMedia || n.webkitGetUserMedia || n.mozGetUserMedia;
-    n.getUserMedia(this.constraints, (stream: any) => {
+    //let n = <any>navigator;
+    //n.getUserMedia = n.getUserMedia || n.webkitGetUserMedia || n.mozGetUserMedia;
+    this.n.getUserMedia(this.constraints, (stream: MediaStream) => {
       this.call.answer(stream);
       (<HTMLVideoElement>document.getElementById('localVideo')).srcObject = stream;
       this.call.on('stream', function (remoteStream: any) {
@@ -151,12 +155,10 @@ export class MeetingSchedulerComponent implements OnInit, AfterViewInit {
   CallPerson() {
     var peer = this.peer;
     var localStream;
-    var n = <any>navigator;
     // var otherID = (<HTMLInputElement>document.getElementById('otherID')).value;
     var otherID = this.model["store"]["PeerId"];
     var constraints = this.constraints;
-    n.getUserMedia = n.getUserMedia || n.webkitGetUserMedia || n.mozGetUserMedia;
-    n.getUserMedia(constraints, function (stream: MediaStream) {
+    this.n.getUserMedia(constraints, function (stream: MediaStream) {
       var call = peer.call(otherID, stream);
       (<HTMLVideoElement>document.getElementById('localVideo')).srcObject = stream;
       call.on('stream', function (remoteStream: MediaStream) {
@@ -167,6 +169,21 @@ export class MeetingSchedulerComponent implements OnInit, AfterViewInit {
     });
   }
 
+  getLocalVideo() {
+    this.constraints.video = {
+      facingMode: this.shouldFaceFront ? "user" : "environment",
+    }
+    this.n.getUserMedia(this.constraints, function (stream: MediaStream) {
+      (<HTMLVideoElement>document.getElementById('localVideo')).srcObject = stream;
+    }, function (err: any) {
+      console.log('Failed to get local stream', err);
+    });
+  }
+
+  switchCamera() {
+    this.shouldFaceFront = !this.shouldFaceFront;
+    this.getLocalVideo();
+  }
 
   //mute local microphone
   Mute() {
