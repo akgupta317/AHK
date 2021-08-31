@@ -26,7 +26,7 @@ export class LoginComponent implements OnInit {
 
   ngOnInit() {
     if(this._cookieService.check("Token")){
-      this.router.navigate(['/home']);
+      this.router.navigate(['/default']);
     };
     this.googleInitialize();
   }
@@ -42,7 +42,7 @@ export class LoginComponent implements OnInit {
           this.router.navigate(['/merchantView']);
           this._headerService.onLoginComplete(res);
         }else{
-          this.router.navigate(['/home']);
+          this.router.navigate(['/default']);
           this._headerService.onLoginComplete(res);
         }
       }else{

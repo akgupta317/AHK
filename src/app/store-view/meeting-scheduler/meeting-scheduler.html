@@ -2,7 +2,7 @@
 
 <div class="container-fluid border" style="height: 28em;" >
     <div class="row justify-content-center" style="height:92%">
-        <div class="actions p-5 flex-column" ngIf="incomingCall">
+        <div class="actions p-5 flex-column" *ngIf="incomingCall">
             <h1 class="text-center">Incoming Call</h1>
             <div class="buttons">
                 <button class="btn btn-success" (click)="pickUpCall()">Pick Up</button>

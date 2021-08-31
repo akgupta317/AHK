@@ -47,8 +47,11 @@ import { AboutUsComponent } from './about-us/about-us.component';
 import { ContactUsComponent } from './contact-us/contact-us.component';
 import { HeaderService } from './view/header/header.service';
 import { BlogsComponent } from './blogs/blogs.component';
-import { HTTP_INTERCEPTORS } from '@angular/common/http';
+import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { AuthInterceptor } from './shared/services/http-interceptor.service';
+import { SchedulerService } from './store-view/scheduler/scheduler.service';
+import { FilterService } from './view/filter/filter.service';
+import { MessageService } from './shared/services/message.service';
 
 
 
@@ -102,11 +105,12 @@ FullCalendarModule.registerPlugins([
     FullCalendarModule,
     NgxMaterialTimepickerModule,
     MatDatepickerModule,
-    NgbModule
+    NgbModule,
+    HttpClientModule
     
   ],
   providers: [MatDialog,{provide: MAT_DIALOG_DEFAULT_OPTIONS, useValue: {hasBackdrop: false}},MeetingSchedulerService,LoginService,
-    CookieService,StoreService,ItemService,BookMeetingService,UserContextService,
+    CookieService,StoreService,ItemService,BookMeetingService,UserContextService,SchedulerService, FilterService,MessageService,
     CardManagerFilterPipe,HeaderService,{
       provide: HTTP_INTERCEPTORS, 
       useClass: AuthInterceptor, 

@@ -11,7 +11,7 @@ import { HomeComponent } from './view/home/home.component';
 import { ItemHomeComponent } from './view/item-home/home-item.component';
 
 const routes: Routes = [
-   { path: '', redirectTo: '/home', pathMatch: 'full' },
+   { path: '', redirectTo: '/itemView?id=2', pathMatch: 'full' },
    { path: 'home', component: HomeComponent },
    { path: 'ourexperience', component: OurExperienceComponent },
    { path: 'blogs', component: BlogsComponent },
@@ -20,6 +20,7 @@ const routes: Routes = [
    { path: 'itemView', component: ItemHomeComponent },
    { path: 'login',  component: LoginComponent,pathMatch:'full' },
    { path: 'error',  component: AccessDeniedComponent,pathMatch:'full' },
+   { path: 'default',  redirectTo: '/itemView?id=2',pathMatch:'full' },
    { path: '**', component: AccessDeniedComponent }
 ]
 

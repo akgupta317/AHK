@@ -20,14 +20,14 @@ export class BookMeetingComponent implements OnInit {
 
   ngOnInit() {
     if(!this._userContextService.IsUserLoggedIn()){
-      this.router.navigate(['/home']);
+      this.router.navigate(['/default']);
     }
   } 
 
   SaveUserAppointment(){
     if(this.model["meetingDate"]!==undefined && this.model["meetingTime"]!==undefined){
       let body={
-        "datetime":this.model["meetingDate"]["day"]+ "/" +this.model["meetingDate"]["month"]+"/"+this.model["meetingDate"]["year"]+" "+this.model["meetingTime"],
+        "datetime":this.model["meetingDate"]["year"] + "-" +this.model["meetingDate"]["month"]+"-"+this.model["meetingDate"]["day"]+" "+this.model["meetingTime"],
         "storeId":this.model["storeId"]
       }
       this._bookMeetingService.SetAppointment(body).subscribe(res=>{
